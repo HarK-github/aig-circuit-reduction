@@ -1,0 +1,14 @@
+aag 6 3 0 1 3
+2
+4
+6
+13
+8 4 2
+10 6 2
+12 11 9
+i0 a
+i1 b
+i2 c
+o0 f
+c
+f = (a.b) + (a.c)  -- 3 AND gates; rewrites to a.(b+c) with 2 AND gates
