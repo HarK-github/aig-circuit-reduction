@@ -65,6 +65,7 @@ class Evaluator:
         self.n_evals = 0
         self.trace = []
         self.best = None
+        self.best_aig = None
 
     @property
     def remaining(self):
@@ -111,6 +112,7 @@ class Evaluator:
         self.trace.append(record)
         if self.best is None or cost < self.best.cost:
             self.best = record
+            self.best_aig = work
         return record
 
 

@@ -13,6 +13,8 @@ from src.search.encoding import (
     random_state,
 )
 
+FIXED_SCRIPT_PATTERN = ("balance", "rewrite", "sweep")
+
 
 def fixed_sequence(length, pattern=DEFAULT_ALPHABET):
     """Tile `pattern` to exactly `length` passes."""
@@ -45,4 +47,4 @@ def random_search(evaluator, rng, alphabet, min_len=INIT_MIN_LEN, max_len=INIT_M
     return evaluator.best
 
 
-__all__ = ["fixed_search", "fixed_sequence", "random_search"]
+__all__ = ["FIXED_SCRIPT_PATTERN", "fixed_search", "fixed_sequence", "random_search"]

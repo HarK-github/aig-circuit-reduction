@@ -11,9 +11,8 @@ MAX_LEN = 15
 INIT_MIN_LEN = 10
 INIT_MAX_LEN = 15
 
-# Practical alphabet until a `sweep` pass is registered. Callers can pass
-# ("balance", "rewrite", "sweep") without changing the move operators.
-DEFAULT_ALPHABET = ("balance", "rewrite", "rewrite_zero_gain")
+# Full Stage B pass alphabet including SAT sweeping.
+DEFAULT_ALPHABET = ("balance", "rewrite", "rewrite_zero_gain", "sweep")
 
 
 def _alphabet(alphabet):
