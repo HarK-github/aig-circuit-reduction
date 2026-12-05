@@ -42,7 +42,7 @@ def main():
     ap.add_argument(
         "--passes",
         nargs="+",
-        default=["balance", "rewrite_zero_gain", "rewrite", "balance"],
+        default=["balance", "rewrite_zero_gain", "rewrite", "sweep", "balance"],
         help=f"Registered passes to apply (available: {list_passes()})",
     )
     args = ap.parse_args()

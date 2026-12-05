@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+hc,1,dec,1,2.0,2.0,304,3,0.279358,786,balance rewrite_zero_gain balance sweep sweep sweep sweep rewrite balance sweep balance
+hc,1,dec,2,2.0,2.0,304,3,0.237409,629,balance rewrite_zero_gain balance sweep sweep sweep rewrite balance sweep balance
+hc,1,dec,3,2.0,2.0,304,3,0.278595,786,balance rewrite_zero_gain balance sweep sweep sweep sweep rewrite_zero_gain balance sweep balance
+hc,1,dec,4,2.0,2.0,304,3,0.212234,786,balance sweep balance sweep sweep sweep sweep rewrite balance rewrite_zero_gain balance
+hc,1,dec,5,2.0,2.0,304,3,0.209870,786,balance balance rewrite_zero_gain balance sweep sweep sweep sweep rewrite balance sweep balance
+hc,1,dec,6,2.0,2.0,304,3,0.149858,943,balance rewrite_zero_gain balance sweep sweep sweep sweep rewrite balance sweep sweep
+hc,1,dec,7,2.0,2.0,304,3,0.151117,629,balance rewrite_zero_gain balance sweep sweep sweep rewrite_zero_gain rewrite balance sweep balance
+hc,1,dec,8,2.0,2.0,304,3,0.191988,629,sweep balance rewrite sweep sweep rewrite rewrite_zero_gain rewrite rewrite sweep rewrite_zero_gain
+hc,1,dec,9,2.0,2.0,304,3,0.176855,786,sweep balance rewrite sweep sweep rewrite sweep rewrite rewrite sweep rewrite_zero_gain
+hc,1,dec,10,2.0,2.0,304,3,0.390394,786,sweep balance sweep sweep sweep rewrite rewrite_zero_gain rewrite rewrite sweep rewrite_zero_gain
+hc,1,dec,11,2.0,2.0,304,3,0.433791,629,sweep rewrite_zero_gain balance rewrite sweep sweep rewrite rewrite_zero_gain rewrite rewrite sweep rewrite_zero_gain
+hc,1,dec,12,2.0,2.0,304,3,0.352732,629,sweep balance rewrite sweep sweep rewrite rewrite_zero_gain rewrite sweep rewrite_zero_gain
+hc,1,dec,13,2.0,2.0,304,3,0.374552,629,sweep balance rewrite sweep rewrite sweep rewrite_zero_gain rewrite rewrite sweep rewrite_zero_gain
+hc,1,dec,14,2.0,2.0,304,3,0.269507,629,sweep balance rewrite sweep sweep rewrite rewrite_zero_gain rewrite sweep rewrite_zero_gain
+hc,1,dec,15,2.0,2.0,304,3,0.267112,786,balance sweep rewrite sweep sweep rewrite rewrite_zero_gain rewrite_zero_gain balance sweep balance rewrite sweep
+hc,1,dec,16,2.0,2.0,304,3,0.284264,786,balance sweep rewrite sweep sweep rewrite rewrite_zero_gain balance rewrite_zero_gain balance sweep balance rewrite sweep
+hc,1,dec,17,2.0,2.0,304,3,0.214975,786,sweep rewrite sweep sweep rewrite rewrite_zero_gain rewrite_zero_gain balance sweep balance rewrite sweep
+hc,1,dec,18,2.0,2.0,304,3,0.321037,943,balance sweep rewrite sweep sweep rewrite rewrite_zero_gain rewrite_zero_gain balance sweep balance sweep rewrite sweep
+hc,1,dec,19,2.0,2.0,304,3,0.437537,786,balance sweep sweep sweep sweep rewrite rewrite_zero_gain rewrite_zero_gain balance rewrite balance rewrite sweep
+hc,1,dec,20,2.0,2.0,304,3,0.478815,786,sweep sweep rewrite sweep balance rewrite rewrite_zero_gain rewrite_zero_gain balance sweep balance rewrite sweep
+hc,1,dec,21,2.0,2.0,304,3,0.360129,786,balance sweep rewrite sweep sweep rewrite sweep rewrite_zero_gain balance rewrite_zero_gain balance rewrite sweep
+hc,1,dec,22,2.0,2.0,304,3,0.395316,629,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite rewrite sweep balance sweep rewrite_zero_gain rewrite
+hc,1,dec,23,2.0,2.0,304,3,0.257674,472,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite rewrite balance sweep rewrite_zero_gain rewrite
+hc,1,dec,24,2.0,2.0,304,3,0.293566,629,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite rewrite_zero_gain rewrite sweep balance sweep rewrite_zero_gain rewrite
+hc,1,dec,25,2.0,2.0,304,3,0.262697,786,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite rewrite sweep sweep sweep rewrite_zero_gain rewrite
+hc,1,dec,26,2.0,2.0,304,3,0.267951,629,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite rewrite balance sweep balance sweep rewrite_zero_gain rewrite
+hc,1,dec,27,2.0,2.0,304,3,0.330264,629,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite rewrite sweep rewrite_zero_gain sweep balance rewrite
+hc,1,dec,28,2.0,2.0,304,3,0.369351,629,sweep sweep rewrite_zero_gain balance rewrite_zero_gain rewrite rewrite sweep balance sweep rewrite_zero_gain rewrite
+hc,1,dec,29,2.0,2.0,304,3,0.463002,158,balance balance balance sweep balance rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite_zero_gain balance rewrite rewrite
+hc,1,dec,30,2.0,2.0,304,3,0.359024,158,balance balance balance sweep rewrite_zero_gain rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite balance rewrite_zero_gain balance rewrite rewrite

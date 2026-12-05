@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+random,2,int2float,1,1.8451923076923076,1.8451923076923076,236,15,0.090761,4,balance balance rewrite_zero_gain rewrite rewrite_zero_gain rewrite_zero_gain rewrite balance rewrite sweep
+random,2,int2float,2,1.8451923076923076,1.8451923076923076,236,15,0.127442,12,sweep rewrite_zero_gain sweep rewrite_zero_gain balance balance rewrite_zero_gain sweep rewrite_zero_gain sweep sweep rewrite rewrite rewrite rewrite
+random,2,int2float,3,1.9807692307692308,1.8451923076923076,255,16,0.103092,6,rewrite rewrite_zero_gain rewrite rewrite rewrite_zero_gain rewrite sweep sweep rewrite_zero_gain rewrite_zero_gain
+random,2,int2float,4,1.9807692307692308,1.8451923076923076,255,16,0.080826,16,sweep rewrite sweep sweep rewrite sweep rewrite_zero_gain sweep rewrite_zero_gain sweep sweep rewrite_zero_gain
+random,2,int2float,5,1.9807692307692308,1.8451923076923076,255,16,0.106423,12,sweep sweep rewrite rewrite_zero_gain rewrite rewrite_zero_gain sweep rewrite_zero_gain rewrite_zero_gain sweep rewrite_zero_gain rewrite sweep rewrite_zero_gain
+random,2,int2float,6,1.8490384615384614,1.8451923076923076,237,15,0.086094,1,balance rewrite_zero_gain balance rewrite balance balance balance rewrite_zero_gain rewrite balance rewrite rewrite_zero_gain rewrite rewrite balance
+random,2,int2float,7,1.8490384615384614,1.8451923076923076,237,15,0.052100,1,balance balance rewrite_zero_gain rewrite_zero_gain rewrite rewrite balance balance balance balance balance balance balance
+random,2,int2float,8,1.8451923076923076,1.8451923076923076,236,15,0.087338,4,rewrite_zero_gain rewrite rewrite rewrite balance sweep balance rewrite rewrite balance balance rewrite_zero_gain
+random,2,int2float,9,1.8451923076923076,1.8451923076923076,236,15,0.095679,10,balance rewrite_zero_gain rewrite_zero_gain sweep balance rewrite_zero_gain sweep balance rewrite_zero_gain sweep rewrite sweep rewrite balance
+random,2,int2float,10,1.8451923076923076,1.8451923076923076,236,15,0.097636,10,rewrite_zero_gain balance balance sweep rewrite sweep sweep rewrite_zero_gain rewrite rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain sweep balance rewrite
+random,2,int2float,11,1.8451923076923076,1.8451923076923076,236,15,0.102714,6,balance rewrite_zero_gain balance rewrite rewrite rewrite balance sweep rewrite balance rewrite rewrite sweep balance rewrite_zero_gain
+random,2,int2float,12,1.8451923076923076,1.8451923076923076,236,15,0.081818,8,rewrite rewrite_zero_gain rewrite_zero_gain sweep rewrite_zero_gain balance rewrite balance sweep sweep
+random,2,int2float,13,1.8490384615384614,1.8451923076923076,237,15,0.118435,1,balance balance rewrite balance balance balance rewrite rewrite balance rewrite balance
+random,2,int2float,14,1.8451923076923076,1.8451923076923076,236,15,0.140513,16,sweep sweep rewrite_zero_gain sweep rewrite rewrite sweep sweep balance balance sweep rewrite balance sweep
+random,2,int2float,15,1.8451923076923076,1.8451923076923076,236,15,0.141690,4,balance balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance sweep balance balance rewrite_zero_gain rewrite
+random,2,int2float,16,1.8451923076923076,1.8451923076923076,236,15,0.129784,10,balance sweep balance sweep sweep sweep rewrite balance balance rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain balance rewrite
+random,2,int2float,17,1.8451923076923076,1.8451923076923076,236,15,0.174423,8,rewrite balance rewrite_zero_gain sweep sweep rewrite rewrite_zero_gain sweep balance rewrite_zero_gain balance balance balance
+random,2,int2float,18,1.8451923076923076,1.8451923076923076,236,15,0.212394,10,rewrite_zero_gain sweep rewrite balance balance sweep balance sweep rewrite_zero_gain rewrite_zero_gain sweep rewrite rewrite_zero_gain rewrite_zero_gain
+random,2,int2float,19,1.8451923076923076,1.8451923076923076,236,15,0.108111,14,sweep sweep sweep rewrite_zero_gain sweep rewrite rewrite sweep rewrite_zero_gain sweep balance balance balance
+random,2,int2float,20,1.8451923076923076,1.8451923076923076,236,15,0.144208,8,rewrite rewrite sweep balance balance balance rewrite rewrite_zero_gain sweep rewrite rewrite_zero_gain sweep
+random,2,int2float,21,1.8451923076923076,1.8451923076923076,236,15,0.154056,6,rewrite_zero_gain balance rewrite sweep balance rewrite_zero_gain rewrite rewrite_zero_gain rewrite rewrite sweep
+random,2,int2float,22,1.8451923076923076,1.8451923076923076,236,15,0.147332,16,rewrite sweep rewrite_zero_gain rewrite sweep sweep balance sweep rewrite sweep balance sweep rewrite_zero_gain sweep rewrite_zero_gain
+random,2,int2float,23,1.8451923076923076,1.8451923076923076,236,15,0.119924,14,sweep sweep rewrite_zero_gain rewrite_zero_gain balance rewrite rewrite sweep sweep balance rewrite_zero_gain sweep sweep rewrite balance
+random,2,int2float,24,1.8451923076923076,1.8451923076923076,236,15,0.068953,10,sweep rewrite sweep rewrite balance sweep rewrite rewrite_zero_gain rewrite sweep
+random,2,int2float,25,1.8451923076923076,1.8451923076923076,236,15,0.088337,12,rewrite balance sweep sweep rewrite_zero_gain rewrite sweep rewrite balance rewrite_zero_gain balance sweep balance sweep
+random,2,int2float,26,1.8451923076923076,1.8451923076923076,236,15,0.120532,12,rewrite_zero_gain sweep rewrite_zero_gain sweep balance balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite balance rewrite sweep sweep
+random,2,int2float,27,1.8451923076923076,1.8451923076923076,236,15,0.075124,10,rewrite_zero_gain rewrite balance rewrite_zero_gain sweep balance rewrite_zero_gain balance sweep sweep rewrite rewrite_zero_gain sweep
+random,2,int2float,28,1.8451923076923076,1.8451923076923076,236,15,0.110367,8,rewrite sweep rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain sweep balance rewrite sweep rewrite balance
+random,2,int2float,29,1.8451923076923076,1.8451923076923076,236,15,0.088182,6,balance rewrite sweep rewrite rewrite_zero_gain balance balance balance sweep rewrite_zero_gain rewrite rewrite_zero_gain
+random,2,int2float,30,1.8451923076923076,1.8451923076923076,236,15,0.095599,12,balance rewrite_zero_gain sweep rewrite_zero_gain rewrite sweep sweep rewrite_zero_gain sweep rewrite sweep rewrite

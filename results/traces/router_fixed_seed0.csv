@@ -1,0 +1,7 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+fixed,0,router,1,1.472762645914397,1.472762645914397,250,27,0.226990,199,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance
+fixed,0,router,2,1.472762645914397,1.472762645914397,250,27,0.190803,199,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite
+fixed,0,router,3,1.472762645914397,1.472762645914397,250,27,0.198980,264,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+fixed,0,router,4,1.472762645914397,1.472762645914397,250,27,0.194829,264,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance
+fixed,0,router,5,1.472762645914397,1.472762645914397,250,27,0.209417,264,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite
+fixed,0,router,6,1.472762645914397,1.472762645914397,250,27,0.228694,329,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep

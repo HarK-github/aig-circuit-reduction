@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+hc,4,priority,1,1.8479182004089978,1.8479182004089978,841,247,0.335279,364,rewrite_zero_gain balance sweep sweep rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,priority,2,1.8479182004089978,1.8479182004089978,841,247,0.346980,364,rewrite_zero_gain balance sweep sweep rewrite balance balance balance rewrite_zero_gain sweep balance
+hc,4,priority,3,1.8479182004089978,1.8479182004089978,841,247,0.386822,364,rewrite_zero_gain balance sweep sweep rewrite rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,priority,4,1.8479182004089978,1.8479182004089978,841,247,0.274608,364,rewrite_zero_gain balance sweep sweep balance balance balance balance sweep rewrite_zero_gain balance
+hc,4,priority,5,1.8479182004089978,1.8479182004089978,841,247,0.443700,364,rewrite_zero_gain balance sweep sweep rewrite balance balance balance sweep rewrite_zero_gain rewrite_zero_gain
+hc,4,priority,6,1.8479182004089978,1.8479182004089978,841,247,0.660153,364,rewrite_zero_gain balance sweep rewrite sweep rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,priority,7,1.8479182004089978,1.8479182004089978,841,247,0.785462,364,rewrite_zero_gain balance sweep sweep rewrite_zero_gain rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,priority,8,1.8468957055214723,1.8468957055214723,840,247,0.610871,241,rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,priority,9,1.8468957055214723,1.8468957055214723,840,247,0.728441,241,rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain balance
+hc,4,priority,10,1.8468957055214723,1.8468957055214723,840,247,0.871149,241,rewrite_zero_gain sweep rewrite rewrite rewrite sweep balance rewrite_zero_gain rewrite_zero_gain balance
+hc,4,priority,11,1.8468957055214723,1.8468957055214723,840,247,0.731589,361,rewrite_zero_gain sweep rewrite rewrite rewrite sweep sweep rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,priority,12,1.8468957055214723,1.8468957055214723,840,247,0.476392,241,rewrite_zero_gain sweep rewrite sweep rewrite rewrite rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,priority,13,1.8479182004089978,1.8468957055214723,841,247,0.683920,243,balance rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,priority,14,1.8468957055214723,1.8468957055214723,840,247,0.803691,361,rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain sweep rewrite_zero_gain balance
+hc,4,priority,15,1.8468957055214723,1.8468957055214723,840,247,1.007891,485,sweep rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,priority,16,1.8468957055214723,1.8468957055214723,840,247,0.855200,485,sweep rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite rewrite_zero_gain sweep
+hc,4,priority,17,1.8479182004089978,1.8468957055214723,841,247,0.580569,485,sweep balance rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,priority,18,1.8468957055214723,1.8468957055214723,840,247,0.535656,483,sweep rewrite_zero_gain rewrite rewrite rewrite_zero_gain sweep rewrite sweep rewrite_zero_gain rewrite balance sweep
+hc,4,priority,19,1.8468957055214723,1.8468957055214723,840,247,0.620547,485,sweep rewrite rewrite rewrite balance sweep rewrite_zero_gain sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,priority,20,1.8468957055214723,1.8468957055214723,840,247,0.669033,483,sweep rewrite_zero_gain rewrite rewrite rewrite_zero_gain sweep rewrite sweep balance rewrite rewrite_zero_gain sweep
+hc,4,priority,21,1.8468957055214723,1.8468957055214723,840,247,0.987148,364,rewrite rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,priority,22,1.8479182004089978,1.8468957055214723,841,247,1.119362,243,balance rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,priority,23,1.8468957055214723,1.8468957055214723,840,247,0.606728,243,rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,priority,24,1.8468957055214723,1.8468957055214723,840,247,0.689687,243,rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite rewrite_zero_gain sweep rewrite
+hc,4,priority,25,1.8479182004089978,1.8468957055214723,841,247,0.602863,242,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,priority,26,1.8468957055214723,1.8468957055214723,840,247,0.645779,243,rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance balance rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,priority,27,1.8479182004089978,1.8468957055214723,841,247,0.579965,243,balance rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,priority,28,1.8468957055214723,1.8468957055214723,840,247,0.581834,243,rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite sweep balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite
+hc,4,priority,29,1.8468957055214723,1.8468957055214723,840,247,0.679075,243,rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite sweep balance rewrite sweep rewrite_zero_gain rewrite
+hc,4,priority,30,1.8479182004089978,1.8468957055214723,841,247,0.551526,365,balance sweep rewrite rewrite_zero_gain balance balance rewrite_zero_gain sweep rewrite sweep rewrite

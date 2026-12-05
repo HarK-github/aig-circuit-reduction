@@ -1,6 +1,6 @@
 # Search-Based Circuit Reduction
 
-A modular, SAT-verified AIG logic optimization framework with a plugin-based pass architecture.
+A modular, SAT-verified AIG logic optimization framework with a plugin-based pass architecture and budgeted metaheuristic pass-ordering search.
 
 ## Index
 1. [Directory Structure](#1-directory-structure)
@@ -11,17 +11,24 @@ A modular, SAT-verified AIG logic optimization framework with a plugin-based pas
 
 ## 1. Directory Structure
 ```text
-circuit_reduction/
-├── benchmarks/          # EPFL .aag benchmark suite and demo circuit
-├── docs/                # Project plan and documentation
-├── scripts/             # Dataset fetch and conversion utilities
+aig-circuit-reduction/
+├── benchmarks/          # EPFL .aag benchmark suite and 3-gate demo circuit
+├── docs/                # Project plan and final deliverable report
+├── plots/               # Generated D4 convergence, bar, and Pareto figures
+├── results/             # Per-seed CSVs, hold-out transfer, I1-I4 ablations, traces
+├── scripts/             # Dataset fetch and binary-to-ASCII AIGER utilities
 ├── src/
-│   ├── core/            # AIG representation, AIGER I/O, simulation, SAT equivalence
-│   └── passes/          # Optimization pass plugins and rewrite database
-├── tests/               # Unit and benchmark integration test suites
-├── demo.py              # Live optimization and verification demo
+│   ├── core/            # AIG representation, AIGER I/O, simulation pool, SAT equivalence
+│   ├── passes/          # Optimization pass plugins (balance, rewrite, sweep) & 3-input DB
+│   └── search/          # Sequence encoding, cost, evaluator, HC, SA, and baselines
+├── tests/               # Unit, Stage A contract, search, and benchmark integration tests
+├── abc_baseline.py      # Subprocess wrapper for Berkeley ABC resyn2 (graceful fallback)
+├── demo.py              # Live optimization and verification demo (D6)
+├── plot_results.py      # Publication plot generator (D4)
 ├── pyproject.toml       # Pytest configuration
-└── requirements.txt     # Python dependencies
+├── requirements.txt     # Python dependencies
+├── results.csv          # Main D2 benchmark comparison table
+└── run_benchmarks.py    # End-to-end CLI benchmark runner & I1-I4 ablation suite (D1-D3)
 ```
 
 ---
@@ -34,16 +41,20 @@ Optimization passes are registered in `src/passes/__init__.py` using `register_p
   * `balance` — `("depth", "structural")`
   * `rewrite` — `("area", "rewriting")`
   * `rewrite_zero_gain` — `("area", "rewriting", "zero-gain")`
+  * `sweep` — `("area", "equivalence", "sweeping")`
 
 ---
 
 ## 3. Quick Start
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt      # or .venv\Scripts\pip on Windows
 
-.venv/bin/pytest -v                                                    # run test suite
-.venv/bin/python demo.py                                               # run live demo
-.venv/bin/python -m src.passes.rewrite in.aag out.aag [--zero-gain]    # single rewrite pass + CEC
-.venv/bin/python scripts/fetch_benchmarks.py                           # fetch EPFL benchmarks
+pytest -v                                      # run unit, search, and integration tests
+python demo.py                                 # run live 3-gate + ctrl.aag demo (D6)
+python run_benchmarks.py                       # run full suite, hold-out transfer, and I1-I4 ablations
+python plot_results.py                         # regenerate plots/*.png from CSV outputs
+python -m src.passes.rewrite in.aag out.aag [--zero-gain]
+python -m src.passes.sweep in.aag out.aag [--no-reuse-cex]
+python scripts/fetch_benchmarks.py             # fetch EPFL benchmarks
 ```

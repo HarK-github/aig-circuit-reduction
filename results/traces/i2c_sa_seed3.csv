@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+sa,3,i2c,1,1.7388971684053651,1.7388971684053651,1260,16,0.653178,451,rewrite rewrite_zero_gain sweep balance balance sweep rewrite_zero_gain rewrite rewrite sweep sweep
+sa,3,i2c,2,1.7388971684053651,1.7388971684053651,1260,16,0.599500,341,rewrite rewrite_zero_gain sweep balance balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,i2c,3,1.7411326378539493,1.7388971684053651,1263,16,0.629742,317,rewrite rewrite_zero_gain balance sweep balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,i2c,4,1.7411326378539493,1.7388971684053651,1263,16,1.045042,317,rewrite_zero_gain balance sweep balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,i2c,5,1.7426229508196722,1.7388971684053651,1265,16,0.778406,225,rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,i2c,6,1.7426229508196722,1.7388971684053651,1265,16,0.691044,124,rewrite_zero_gain balance rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite rewrite sweep
+sa,3,i2c,7,1.7426229508196722,1.7388971684053651,1265,16,0.873262,124,rewrite_zero_gain balance rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite sweep
+sa,3,i2c,8,1.7560357675111775,1.7388971684053651,1283,16,0.573205,1,rewrite_zero_gain balance rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite
+sa,3,i2c,9,1.7418777943368107,1.7388971684053651,1264,16,0.583981,126,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite balance
+sa,3,i2c,10,1.7418777943368107,1.7388971684053651,1264,16,0.916040,126,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite_zero_gain rewrite balance
+sa,3,i2c,11,1.7418777943368107,1.7388971684053651,1264,16,0.821360,126,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite_zero_gain rewrite
+sa,3,i2c,12,1.7418777943368107,1.7388971684053651,1264,16,0.526888,126,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite
+sa,3,i2c,13,1.7418777943368107,1.7388971684053651,1264,16,0.388808,126,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite_zero_gain rewrite
+sa,3,i2c,14,1.7418777943368107,1.7388971684053651,1264,16,0.303994,126,rewrite_zero_gain sweep rewrite balance rewrite_zero_gain rewrite_zero_gain
+sa,3,i2c,15,1.7418777943368107,1.7388971684053651,1264,16,0.338745,126,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite_zero_gain rewrite
+sa,3,i2c,16,1.7388971684053651,1.7388971684053651,1260,16,0.337713,236,rewrite_zero_gain sweep rewrite_zero_gain balance rewrite_zero_gain sweep
+sa,3,i2c,17,1.7388971684053651,1.7388971684053651,1260,16,0.300658,235,rewrite_zero_gain sweep rewrite_zero_gain balance sweep rewrite_zero_gain
+sa,3,i2c,18,1.7388971684053651,1.7388971684053651,1260,16,0.317887,231,rewrite_zero_gain sweep balance rewrite_zero_gain balance sweep rewrite_zero_gain
+sa,3,i2c,19,1.7388971684053651,1.7388971684053651,1260,16,0.374824,343,rewrite_zero_gain sweep balance sweep balance sweep rewrite_zero_gain
+sa,3,i2c,20,1.7388971684053651,1.7388971684053651,1260,16,0.254138,346,sweep balance sweep balance sweep rewrite_zero_gain
+sa,3,i2c,21,1.7388971684053651,1.7388971684053651,1260,16,0.289896,346,sweep balance sweep balance sweep rewrite_zero_gain balance
+sa,3,i2c,22,1.7388971684053651,1.7388971684053651,1260,16,0.297889,352,sweep sweep balance sweep rewrite_zero_gain balance
+sa,3,i2c,23,1.7448584202682564,1.7388971684053651,1268,16,0.431144,360,sweep sweep rewrite_zero_gain sweep rewrite_zero_gain balance
+sa,3,i2c,24,1.7388971684053651,1.7388971684053651,1260,16,0.340962,235,rewrite_zero_gain sweep balance sweep rewrite_zero_gain balance
+sa,3,i2c,25,1.7418777943368107,1.7388971684053651,1264,16,0.500681,126,rewrite_zero_gain sweep balance rewrite_zero_gain rewrite_zero_gain balance
+sa,3,i2c,26,1.7388971684053651,1.7388971684053651,1260,16,0.626985,235,rewrite_zero_gain sweep balance sweep rewrite rewrite_zero_gain balance
+sa,3,i2c,27,1.7448584202682564,1.7388971684053651,1268,16,0.586400,243,rewrite_zero_gain sweep rewrite sweep rewrite rewrite_zero_gain balance
+sa,3,i2c,28,1.7426229508196722,1.7388971684053651,1265,16,0.435980,115,rewrite_zero_gain rewrite balance sweep rewrite rewrite_zero_gain balance
+sa,3,i2c,29,1.7388971684053651,1.7388971684053651,1260,16,0.623051,231,rewrite_zero_gain sweep balance balance sweep rewrite rewrite_zero_gain balance
+sa,3,i2c,30,1.7388971684053651,1.7388971684053651,1260,16,0.830397,231,rewrite_zero_gain sweep balance balance sweep rewrite_zero_gain rewrite rewrite_zero_gain balance

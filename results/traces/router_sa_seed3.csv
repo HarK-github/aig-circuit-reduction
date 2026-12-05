@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+sa,3,router,1,1.4766536964980546,1.4766536964980546,251,27,0.295601,293,rewrite rewrite_zero_gain sweep balance balance sweep rewrite_zero_gain rewrite rewrite sweep sweep
+sa,3,router,2,1.4766536964980546,1.4766536964980546,251,27,0.176767,224,rewrite rewrite_zero_gain sweep balance balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,router,3,1.4766536964980546,1.4766536964980546,251,27,0.154134,208,rewrite rewrite_zero_gain balance sweep balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,router,4,1.4766536964980546,1.4766536964980546,251,27,0.154654,208,rewrite_zero_gain balance sweep balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,router,5,1.472762645914397,1.472762645914397,250,27,0.167024,130,rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite sweep
+sa,3,router,6,1.472762645914397,1.472762645914397,250,27,0.144476,65,rewrite_zero_gain balance rewrite_zero_gain balance balance rewrite_zero_gain rewrite rewrite sweep
+sa,3,router,7,1.472762645914397,1.472762645914397,250,27,0.161992,129,rewrite_zero_gain balance rewrite_zero_gain balance balance rewrite_zero_gain rewrite sweep rewrite sweep
+sa,3,router,8,1.472762645914397,1.472762645914397,250,27,0.140766,129,rewrite_zero_gain balance rewrite_zero_gain balance balance rewrite_zero_gain sweep rewrite sweep
+sa,3,router,9,1.4766536964980546,1.472762645914397,251,27,0.158970,139,rewrite_zero_gain balance balance balance rewrite_zero_gain sweep rewrite sweep
+sa,3,router,10,1.4766536964980546,1.472762645914397,251,27,0.176696,129,balance balance rewrite_zero_gain balance balance rewrite_zero_gain sweep rewrite sweep
+sa,3,router,11,1.4766536964980546,1.472762645914397,251,27,0.245670,129,balance balance rewrite_zero_gain balance balance rewrite_zero_gain rewrite_zero_gain sweep rewrite sweep
+sa,3,router,12,1.4766536964980546,1.472762645914397,251,27,0.218522,129,balance balance rewrite_zero_gain balance balance rewrite_zero_gain rewrite_zero_gain sweep sweep
+sa,3,router,13,1.4766536964980546,1.472762645914397,251,27,0.149908,129,balance balance rewrite_zero_gain balance balance rewrite_zero_gain sweep sweep
+sa,3,router,14,1.4766536964980546,1.472762645914397,251,27,0.138433,129,balance balance rewrite_zero_gain balance rewrite_zero_gain sweep sweep
+sa,3,router,15,1.472762645914397,1.472762645914397,250,27,0.155312,129,rewrite_zero_gain balance balance rewrite_zero_gain balance rewrite_zero_gain sweep sweep
+sa,3,router,16,1.472762645914397,1.472762645914397,250,27,0.151847,130,rewrite_zero_gain balance balance rewrite_zero_gain rewrite_zero_gain balance sweep sweep
+sa,3,router,17,1.472762645914397,1.472762645914397,250,27,0.118880,199,rewrite_zero_gain balance balance sweep rewrite_zero_gain balance sweep sweep
+sa,3,router,18,1.472762645914397,1.472762645914397,250,27,0.104793,199,rewrite_zero_gain balance balance sweep balance rewrite_zero_gain balance sweep sweep
+sa,3,router,19,1.472762645914397,1.472762645914397,250,27,0.146227,134,rewrite_zero_gain balance balance sweep balance rewrite_zero_gain balance rewrite_zero_gain sweep
+sa,3,router,20,1.472762645914397,1.472762645914397,250,27,0.094132,134,rewrite_zero_gain balance sweep balance rewrite_zero_gain balance rewrite_zero_gain sweep
+sa,3,router,21,1.472762645914397,1.472762645914397,250,27,0.147759,219,rewrite_zero_gain sweep balance sweep balance rewrite_zero_gain balance rewrite_zero_gain sweep
+sa,3,router,22,1.472762645914397,1.472762645914397,250,27,0.123206,220,rewrite_zero_gain sweep balance sweep balance rewrite_zero_gain rewrite_zero_gain balance sweep
+sa,3,router,23,1.4766536964980546,1.472762645914397,251,27,0.123625,305,sweep sweep balance sweep balance rewrite_zero_gain rewrite_zero_gain balance sweep
+sa,3,router,24,1.472762645914397,1.472762645914397,250,27,0.111428,289,rewrite_zero_gain sweep balance sweep balance rewrite_zero_gain sweep balance sweep
+sa,3,router,25,1.472762645914397,1.472762645914397,250,27,0.132146,288,rewrite_zero_gain sweep balance sweep balance rewrite_zero_gain sweep balance rewrite_zero_gain sweep
+sa,3,router,26,1.472762645914397,1.472762645914397,250,27,0.147262,269,balance sweep rewrite_zero_gain sweep balance rewrite_zero_gain sweep balance rewrite_zero_gain sweep
+sa,3,router,27,1.472762645914397,1.472762645914397,250,27,0.249871,204,balance sweep rewrite_zero_gain sweep balance rewrite_zero_gain sweep balance rewrite_zero_gain rewrite_zero_gain
+sa,3,router,28,1.472762645914397,1.472762645914397,250,27,0.235971,135,balance sweep rewrite_zero_gain rewrite balance rewrite_zero_gain sweep balance rewrite_zero_gain rewrite_zero_gain
+sa,3,router,29,1.472762645914397,1.472762645914397,250,27,0.260087,135,balance sweep rewrite_zero_gain rewrite balance rewrite_zero_gain sweep balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain
+sa,3,router,30,1.472762645914397,1.472762645914397,250,27,0.276092,171,sweep sweep rewrite_zero_gain rewrite balance rewrite_zero_gain balance balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain

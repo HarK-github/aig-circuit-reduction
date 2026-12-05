@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+random,3,priority,1,1.8479182004089978,1.8479182004089978,841,247,0.739841,484,rewrite rewrite_zero_gain sweep balance balance sweep rewrite_zero_gain rewrite rewrite sweep sweep
+random,3,priority,2,1.8468957055214723,1.8468957055214723,840,247,0.689765,363,rewrite rewrite rewrite sweep balance balance rewrite balance rewrite_zero_gain balance rewrite_zero_gain sweep sweep
+random,3,priority,3,1.8479182004089978,1.8468957055214723,841,247,0.877460,848,sweep sweep sweep rewrite rewrite_zero_gain balance balance rewrite sweep rewrite rewrite_zero_gain sweep rewrite_zero_gain sweep sweep
+random,3,priority,4,1.8468957055214723,1.8468957055214723,840,247,0.897241,121,rewrite_zero_gain sweep rewrite rewrite_zero_gain balance rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite rewrite_zero_gain rewrite_zero_gain balance balance
+random,3,priority,5,1.8479182004089978,1.8468957055214723,841,247,0.641625,485,sweep balance rewrite_zero_gain balance sweep rewrite balance rewrite_zero_gain sweep sweep balance balance balance
+random,3,priority,6,1.8468957055214723,1.8468957055214723,840,247,0.584720,122,rewrite_zero_gain rewrite_zero_gain rewrite balance rewrite_zero_gain balance balance balance balance rewrite sweep rewrite_zero_gain rewrite_zero_gain
+random,3,priority,7,1.8479182004089978,1.8468957055214723,841,247,0.739911,485,balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite sweep sweep sweep sweep balance rewrite_zero_gain
+random,3,priority,8,1.8468957055214723,1.8468957055214723,840,247,0.832965,363,rewrite rewrite_zero_gain sweep rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance sweep rewrite_zero_gain balance sweep rewrite balance
+random,3,priority,9,1.8468957055214723,1.8468957055214723,840,247,0.642162,362,rewrite_zero_gain sweep rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain sweep balance balance balance rewrite_zero_gain rewrite_zero_gain sweep rewrite_zero_gain rewrite_zero_gain rewrite
+random,3,priority,10,1.8468957055214723,1.8468957055214723,840,247,0.519042,121,rewrite rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain sweep balance balance rewrite rewrite_zero_gain rewrite rewrite_zero_gain
+random,3,priority,11,1.8479182004089978,1.8468957055214723,841,247,0.379083,242,rewrite_zero_gain rewrite sweep balance balance rewrite_zero_gain rewrite_zero_gain rewrite sweep rewrite balance
+random,3,priority,12,1.8468957055214723,1.8468957055214723,840,247,0.466491,121,rewrite sweep rewrite_zero_gain rewrite balance balance rewrite rewrite_zero_gain rewrite rewrite_zero_gain rewrite_zero_gain balance
+random,3,priority,13,1.8468957055214723,1.8468957055214723,840,247,0.545861,722,rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite_zero_gain sweep rewrite_zero_gain sweep rewrite_zero_gain sweep sweep balance sweep rewrite
+random,3,priority,14,1.8479182004089978,1.8468957055214723,841,247,0.437688,366,balance sweep sweep rewrite balance sweep rewrite_zero_gain rewrite_zero_gain rewrite balance rewrite_zero_gain
+random,3,priority,15,1.8479182004089978,1.8468957055214723,841,247,0.309586,243,rewrite balance balance rewrite sweep balance balance sweep balance rewrite
+random,3,priority,16,1.8479182004089978,1.8468957055214723,841,247,0.691680,243,rewrite_zero_gain rewrite balance sweep balance balance rewrite_zero_gain rewrite rewrite_zero_gain sweep balance rewrite_zero_gain rewrite rewrite
+random,3,priority,17,1.8479182004089978,1.8468957055214723,841,247,0.426609,243,balance rewrite rewrite rewrite_zero_gain rewrite balance sweep sweep balance rewrite_zero_gain
+random,3,priority,18,1.8479182004089978,1.8468957055214723,841,247,0.307975,242,rewrite_zero_gain sweep balance sweep rewrite_zero_gain balance balance rewrite balance balance balance
+random,3,priority,19,1.8479182004089978,1.8468957055214723,841,247,0.350938,365,sweep balance balance sweep rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite_zero_gain sweep
+random,3,priority,20,1.8468957055214723,1.8468957055214723,840,247,0.647567,363,sweep rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite rewrite_zero_gain sweep balance rewrite balance sweep balance rewrite balance rewrite_zero_gain
+random,3,priority,21,1.8479182004089978,1.8468957055214723,841,247,0.511923,728,sweep balance sweep balance rewrite_zero_gain sweep rewrite_zero_gain sweep sweep sweep balance rewrite rewrite
+random,3,priority,22,1.8479182004089978,1.8468957055214723,841,247,0.504950,485,rewrite_zero_gain balance sweep rewrite sweep rewrite balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance sweep balance sweep
+random,3,priority,23,1.8479182004089978,1.8468957055214723,841,247,0.425342,364,balance rewrite_zero_gain balance balance sweep rewrite rewrite sweep balance balance balance sweep rewrite balance rewrite_zero_gain
+random,3,priority,24,1.8479182004089978,1.8468957055214723,841,247,0.268287,123,balance balance sweep rewrite_zero_gain rewrite_zero_gain balance balance rewrite balance balance
+random,3,priority,25,1.8479182004089978,1.8468957055214723,841,247,0.556324,485,balance rewrite_zero_gain rewrite balance rewrite rewrite rewrite sweep sweep rewrite_zero_gain rewrite_zero_gain sweep rewrite_zero_gain sweep
+random,3,priority,26,1.8600981595092025,1.8468957055214723,849,248,0.498709,602,sweep rewrite sweep rewrite sweep sweep rewrite sweep rewrite rewrite
+random,3,priority,27,1.8600981595092025,1.8468957055214723,849,248,0.512431,364,sweep sweep sweep rewrite rewrite rewrite_zero_gain rewrite rewrite rewrite_zero_gain rewrite
+random,3,priority,28,1.8468957055214723,1.8468957055214723,840,247,0.824657,484,rewrite_zero_gain sweep rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite_zero_gain sweep sweep rewrite rewrite rewrite_zero_gain rewrite rewrite_zero_gain sweep
+random,3,priority,29,1.8479182004089978,1.8468957055214723,841,247,0.413212,726,sweep sweep rewrite sweep balance sweep balance sweep balance sweep rewrite
+random,3,priority,30,1.8479182004089978,1.8468957055214723,841,247,0.462161,1,balance rewrite rewrite_zero_gain rewrite rewrite rewrite_zero_gain rewrite rewrite balance rewrite_zero_gain rewrite

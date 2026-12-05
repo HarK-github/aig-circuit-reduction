@@ -1,0 +1,6 @@
+circuit,mode,orig_ands,orig_depth,single_zero_gain_off_ands,single_zero_gain_on_ands,iter_zero_gain_off_ands,iter_zero_gain_on_ands,search_hc_no_zg_ands_mean,search_hc_with_zg_ands_mean,search_sa_no_zg_ands_mean,search_sa_with_zg_ands_mean,cec_status
+ctrl,all,174,10,137,137,133,133,132.20,130.00,132.00,130.60,PASS
+int2float,all,260,16,257,257,236,236,236.00,236.00,236.00,236.00,PASS
+priority,all,978,250,886,886,841,841,840.40,840.20,840.40,841.00,PASS
+dec,all,304,3,304,304,304,304,304.00,304.00,304.00,304.00,PASS
+router,all,257,54,252,252,250,250,249.60,249.20,249.60,249.60,PASS

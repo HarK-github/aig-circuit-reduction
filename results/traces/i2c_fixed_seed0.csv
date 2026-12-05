@@ -1,0 +1,7 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+fixed,0,i2c,1,1.7411326378539493,1.7411326378539493,1263,16,0.906456,340,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance
+fixed,0,i2c,2,1.7411326378539493,1.7411326378539493,1263,16,0.876595,340,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite
+fixed,0,i2c,3,1.7411326378539493,1.7411326378539493,1263,16,0.649868,451,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+fixed,0,i2c,4,1.7411326378539493,1.7411326378539493,1263,16,1.123607,451,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance
+fixed,0,i2c,5,1.7411326378539493,1.7411326378539493,1263,16,0.993531,451,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite
+fixed,0,i2c,6,1.7411326378539493,1.7411326378539493,1263,16,0.841484,562,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep

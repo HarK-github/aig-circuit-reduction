@@ -12,7 +12,8 @@ from src.core.equivalence import verify                  # noqa: E402
 from src.core.parser_aag import parse_aag, read_aag      # noqa: E402
 from src.passes.balance import balance                     # noqa: E402
 from src.passes.rewrite import rewrite, rewrite_zero_gain  # noqa: E402
-from test_passes import check_invariants                   # noqa: E402
+from src.passes.sweep import sweep                         # noqa: E402
+from tests.test_passes import check_invariants                   # noqa: E402
 
 
 def test_epfl_benchmarks_present_and_verified():
@@ -27,7 +28,7 @@ def test_epfl_benchmarks_present_and_verified():
         b, _ = balance(g)
         check_invariants(b)
         assert verify(g, b), f"balance CEC failed on {path}"
-        for fn in (rewrite, rewrite_zero_gain):
+        for fn in (rewrite, rewrite_zero_gain, sweep):
             r, _ = fn(b)
             check_invariants(r)
             assert verify(g, r), f"{fn.__name__} CEC failed on {path}"
@@ -40,3 +41,43 @@ def test_decode_binary_aig_roundtrip():
     aag = decode_binary_aig(raw)
     g = parse_aag(aag)
     assert len(g.inputs) == 2 and len(g.outputs) == 1 and g.num_ands() == 1
+
+
+def test_abc_baseline_graceful_missing_and_runner_smoke(tmp_path):
+    from abc_baseline import run_resyn2
+    from plot_results import main as plot_results_main
+    from run_benchmarks import main as run_benchmarks_main
+
+    g = read_aag(os.path.join(ROOT, "benchmarks", "ctrl.aag"))
+    res = run_resyn2(g, abc_bin="__nonexistent_abc_binary__")
+    assert res.available is False
+    assert res.ands is None
+    assert "UNAVAILABLE" in res.status
+
+    out_csv = tmp_path / "results.csv"
+    out_dir = tmp_path / "results"
+    plots_dir = tmp_path / "plots"
+    rc = run_benchmarks_main([
+        "--budget", "3",
+        "--seeds", "0,1",
+        "--workers", "1",
+        "--train-circuits", "ctrl",
+        "--holdout-circuits", "int2float",
+        "--fast-holdout", "int2float",
+        "--out-csv", str(out_csv),
+        "--out-dir", str(out_dir),
+    ])
+    assert rc == 0
+    assert out_csv.exists()
+    for fname in ("per_seed.csv", "transfer.csv", "ablation_i1.csv", "ablation_i2.csv", "ablation_i3.csv", "ablation_i4.csv"):
+        assert (out_dir / fname).exists(), fname
+
+    prc = plot_results_main([
+        "--results-csv", str(out_csv),
+        "--results-dir", str(out_dir),
+        "--out-dir", str(plots_dir),
+        "--circuits", "ctrl", "int2float",
+    ])
+    assert prc == 0
+    for pname in ("convergence.png", "reduction_by_method.png", "pareto_area_depth.png", "ablation_i2_sweep.png"):
+        assert (plots_dir / pname).exists(), pname

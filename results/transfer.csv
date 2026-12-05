@@ -1,0 +1,21 @@
+circuit,orig_ands,orig_depth,abc_ands,abc_depth,method,source_circuit,ands,depth,cost,and_red_pct,depth_red_pct,runtime,sat_calls,cec_status,sequence
+cavlc,693,16,,,fixed,fixed_script,686,16,1.989899,1.01,0.00,0.3121,19,PASS,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+cavlc,693,16,,,random,router,686,16,1.989899,1.01,0.00,0.5027,11,PASS,sweep rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite balance rewrite_zero_gain balance rewrite
+cavlc,693,16,,,hc,router,686,16,1.989899,1.01,0.00,0.2363,11,PASS,rewrite rewrite_zero_gain balance rewrite rewrite rewrite rewrite balance sweep balance balance rewrite_zero_gain sweep
+cavlc,693,16,,,sa,router,686,16,1.989899,1.01,0.00,0.2245,11,PASS,rewrite_zero_gain sweep balance rewrite_zero_gain balance rewrite balance rewrite rewrite balance rewrite sweep rewrite_zero_gain
+adder,1020,255,,,fixed,fixed_script,1020,255,2.000000,0.00,0.00,0.3712,1,PASS,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+adder,1020,255,,,random,router,1020,255,2.000000,0.00,0.00,0.7882,1,PASS,sweep rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite balance rewrite_zero_gain balance rewrite
+adder,1020,255,,,hc,router,1020,255,2.000000,0.00,0.00,0.4365,1,PASS,rewrite rewrite_zero_gain balance rewrite rewrite rewrite rewrite balance sweep balance balance rewrite_zero_gain sweep
+adder,1020,255,,,sa,router,1020,255,2.000000,0.00,0.00,0.3821,1,PASS,rewrite_zero_gain sweep balance rewrite_zero_gain balance rewrite balance rewrite rewrite balance rewrite sweep rewrite_zero_gain
+i2c,1342,20,,,fixed,fixed_script,1263,16,1.741133,5.89,20.00,0.3153,451,PASS,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+i2c,1342,20,,,random,router,1260,16,1.738897,6.11,20.00,0.3855,234,PASS,sweep rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite balance rewrite_zero_gain balance rewrite
+i2c,1342,20,,,hc,router,1263,16,1.741133,5.89,20.00,0.3855,226,PASS,rewrite rewrite_zero_gain balance rewrite rewrite rewrite rewrite balance sweep balance balance rewrite_zero_gain sweep
+i2c,1342,20,,,sa,router,1260,16,1.738897,6.11,20.00,0.3616,231,PASS,rewrite_zero_gain sweep balance rewrite_zero_gain balance rewrite balance rewrite rewrite balance rewrite sweep rewrite_zero_gain
+max,2865,287,,,fixed,fixed_script,2865,229,1.797909,0.00,20.21,0.5652,33,PASS,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+max,2865,287,,,random,router,2865,229,1.797909,0.00,20.21,0.8236,14,PASS,sweep rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite balance rewrite_zero_gain balance rewrite
+max,2865,287,,,hc,router,2865,229,1.797909,0.00,20.21,0.7845,17,PASS,rewrite rewrite_zero_gain balance rewrite rewrite rewrite rewrite balance sweep balance balance rewrite_zero_gain sweep
+max,2865,287,,,sa,router,2865,229,1.797909,0.00,20.21,0.7614,14,PASS,rewrite_zero_gain sweep balance rewrite_zero_gain balance rewrite balance rewrite rewrite balance rewrite sweep rewrite_zero_gain
+bar,3336,12,,,fixed,fixed_script,3141,12,1.941547,5.85,0.00,0.5484,1,PASS,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+bar,3336,12,,,random,router,3141,12,1.941547,5.85,0.00,0.8213,1,PASS,sweep rewrite_zero_gain balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite rewrite balance rewrite_zero_gain balance rewrite
+bar,3336,12,,,hc,router,3141,12,1.941547,5.85,0.00,0.7877,1,PASS,rewrite rewrite_zero_gain balance rewrite rewrite rewrite rewrite balance sweep balance balance rewrite_zero_gain sweep
+bar,3336,12,,,sa,router,3141,12,1.941547,5.85,0.00,0.8190,1,PASS,rewrite_zero_gain sweep balance rewrite_zero_gain balance rewrite balance rewrite rewrite balance rewrite sweep rewrite_zero_gain

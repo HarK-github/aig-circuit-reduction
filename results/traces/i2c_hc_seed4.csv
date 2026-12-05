@@ -1,0 +1,31 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+hc,4,i2c,1,1.7411326378539493,1.7411326378539493,1263,16,0.795666,323,rewrite_zero_gain balance sweep sweep rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,i2c,2,1.7411326378539493,1.7411326378539493,1263,16,0.495853,321,rewrite_zero_gain balance sweep sweep rewrite balance balance balance rewrite_zero_gain sweep balance
+hc,4,i2c,3,1.7411326378539493,1.7411326378539493,1263,16,0.835655,323,rewrite_zero_gain balance sweep sweep rewrite rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,i2c,4,1.7411326378539493,1.7411326378539493,1263,16,0.721329,322,rewrite_zero_gain balance sweep sweep balance balance balance balance sweep rewrite_zero_gain balance
+hc,4,i2c,5,1.7411326378539493,1.7411326378539493,1263,16,0.648169,323,rewrite_zero_gain balance sweep sweep rewrite balance balance balance sweep rewrite_zero_gain rewrite_zero_gain
+hc,4,i2c,6,1.7411326378539493,1.7411326378539493,1263,16,0.577041,320,rewrite_zero_gain balance sweep rewrite sweep rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,i2c,7,1.7411326378539493,1.7411326378539493,1263,16,0.468538,323,rewrite_zero_gain balance sweep sweep rewrite_zero_gain rewrite balance balance balance sweep rewrite_zero_gain balance
+hc,4,i2c,8,1.7418777943368107,1.7411326378539493,1264,16,0.559322,243,rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,i2c,9,1.7418777943368107,1.7411326378539493,1264,16,0.591591,243,rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain balance
+hc,4,i2c,10,1.7418777943368107,1.7411326378539493,1264,16,0.531018,243,rewrite_zero_gain sweep rewrite rewrite rewrite sweep balance rewrite_zero_gain rewrite_zero_gain balance
+hc,4,i2c,11,1.7418777943368107,1.7411326378539493,1264,16,0.631418,360,rewrite_zero_gain sweep rewrite rewrite rewrite sweep sweep rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,i2c,12,1.7418777943368107,1.7411326378539493,1264,16,0.635641,243,rewrite_zero_gain sweep rewrite sweep rewrite rewrite rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,i2c,13,1.7418777943368107,1.7411326378539493,1264,16,0.577647,224,balance rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain balance rewrite_zero_gain balance
+hc,4,i2c,14,1.7448584202682564,1.7411326378539493,1268,16,0.882777,360,rewrite_zero_gain sweep rewrite rewrite rewrite sweep rewrite_zero_gain sweep rewrite_zero_gain balance
+hc,4,i2c,15,1.7388971684053651,1.7388971684053651,1260,16,1.239546,444,sweep rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,i2c,16,1.7388971684053651,1.7388971684053651,1260,16,0.930354,444,sweep rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite rewrite_zero_gain sweep
+hc,4,i2c,17,1.7388971684053651,1.7388971684053651,1260,16,0.745596,454,sweep balance rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,i2c,18,1.7418777943368107,1.7388971684053651,1264,16,0.876493,472,sweep rewrite_zero_gain rewrite rewrite rewrite_zero_gain sweep rewrite sweep rewrite_zero_gain rewrite balance sweep
+hc,4,i2c,19,1.7388971684053651,1.7388971684053651,1260,16,1.318232,444,sweep rewrite rewrite rewrite balance sweep rewrite_zero_gain sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,i2c,20,1.7388971684053651,1.7388971684053651,1260,16,1.211484,473,sweep rewrite_zero_gain rewrite rewrite rewrite_zero_gain sweep rewrite sweep balance rewrite rewrite_zero_gain sweep
+hc,4,i2c,21,1.7426229508196722,1.7388971684053651,1265,16,1.291263,317,rewrite rewrite_zero_gain rewrite rewrite balance sweep rewrite sweep rewrite_zero_gain rewrite rewrite_zero_gain sweep
+hc,4,i2c,22,1.7411326378539493,1.7388971684053651,1263,16,1.247385,224,balance rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,i2c,23,1.7411326378539493,1.7388971684053651,1263,16,1.437289,226,rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain balance rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,i2c,24,1.7411326378539493,1.7388971684053651,1263,16,1.151266,224,balance rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite rewrite_zero_gain sweep rewrite
+hc,4,i2c,25,1.7411326378539493,1.7388971684053651,1263,16,0.852433,227,balance sweep rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite rewrite_zero_gain balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,i2c,26,1.7411326378539493,1.7388971684053651,1263,16,0.794522,224,balance rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain balance rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,i2c,27,1.7411326378539493,1.7388971684053651,1263,16,0.863529,220,rewrite rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite sweep balance rewrite_zero_gain rewrite sweep rewrite_zero_gain rewrite
+hc,4,i2c,28,1.7411326378539493,1.7388971684053651,1263,16,0.792224,224,balance rewrite_zero_gain rewrite_zero_gain balance rewrite_zero_gain rewrite_zero_gain rewrite_zero_gain rewrite sweep balance rewrite_zero_gain balance sweep rewrite_zero_gain rewrite
+hc,4,i2c,29,1.7411326378539493,1.7388971684053651,1263,16,0.783370,415,rewrite balance sweep rewrite rewrite_zero_gain balance balance rewrite_zero_gain sweep rewrite sweep rewrite rewrite sweep
+hc,4,i2c,30,1.7411326378539493,1.7388971684053651,1263,16,1.020234,417,rewrite balance sweep rewrite rewrite_zero_gain balance balance sweep rewrite sweep rewrite rewrite sweep

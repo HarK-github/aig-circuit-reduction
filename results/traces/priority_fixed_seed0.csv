@@ -1,0 +1,7 @@
+method,seed,circuit,eval_idx,cost,best_cost,ands,depth,runtime,sat_calls,sequence
+fixed,0,priority,1,1.8479182004089978,1.8479182004089978,841,247,0.499146,364,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance
+fixed,0,priority,2,1.8479182004089978,1.8479182004089978,841,247,0.478621,364,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite
+fixed,0,priority,3,1.8479182004089978,1.8479182004089978,841,247,0.446140,485,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
+fixed,0,priority,4,1.8479182004089978,1.8479182004089978,841,247,0.822247,485,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance
+fixed,0,priority,5,1.8479182004089978,1.8479182004089978,841,247,0.779171,485,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite
+fixed,0,priority,6,1.8479182004089978,1.8479182004089978,841,247,0.607574,606,balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep balance rewrite sweep
