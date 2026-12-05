@@ -1,6 +1,7 @@
 """Optimization passes and plugin registry."""
 from src.passes.balance import balance
 from src.passes.rewrite import rewrite, rewrite_zero_gain
+from src.passes.sweep import sweep, sweep_no_cex
 
 PASS_REGISTRY = {}
 
@@ -31,6 +32,7 @@ def list_passes(tag=None):
 register_pass("balance", balance, tags=("depth", "structural"))
 register_pass("rewrite", rewrite, tags=("area", "rewriting"))
 register_pass("rewrite_zero_gain", rewrite_zero_gain, tags=("area", "rewriting", "zero-gain"))
+register_pass("sweep", sweep, tags=("area", "equivalence", "sweeping"))
 
 __all__ = [
     "PASS_REGISTRY",
@@ -40,4 +42,6 @@ __all__ = [
     "register_pass",
     "rewrite",
     "rewrite_zero_gain",
+    "sweep",
+    "sweep_no_cex",
 ]

@@ -11,10 +11,16 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import circuits                      # noqa: E402
+import tests.circuits as circuits               # noqa: E402
 from src.core.aig import AIG                  # noqa: E402
 from src.core.equivalence import verify       # noqa: E402
-from src.core.simulate import MASK64, output_words, random_words, simulate  # noqa: E402
+from src.core.simulate import (               # noqa: E402
+    MASK64,
+    SimulationPool,
+    output_words,
+    random_words,
+    simulate,
+)
 
 
 def test_aig_trivial_rules_and_strash():
@@ -127,3 +133,30 @@ def test_cec_constant_circuits():
     g2.add_input("a")
     g2.add_output(1)  # constant 1
     assert verify(g0, g2) is False
+
+
+def test_simulation_pool_canonical_polarity_and_cex_injection():
+    g = AIG()
+    a = g.add_input("a")
+    b = g.add_input("b")
+    ab = g.and_gate(a, b)
+
+    pool = SimulationPool(2, n_words=2, seed=0)
+    pool.register_input(a >> 1, 0)
+    pool.register_input(b >> 1, 1)
+    pool.register_and(ab >> 1, a, b)
+
+    pol0, w0, _ = pool.canonical_key(0)
+    pol_ab, w_ab, _ = pool.canonical_key(ab >> 1)
+    assert pol0 is False
+    assert w0 == (0, 0)
+    assert len(w_ab) == 2
+
+    # Inject a SAT model setting a=1, b=1 (SAT vars 2 and 3)
+    sat_vars = [1, 2, 3, 4]
+    pool.record_cex(g, sat_vars, {2, 3, 4})
+    assert pool.cex_len == 1
+    _, _, cex0 = pool.canonical_key(0)
+    _, _, cex_ab = pool.canonical_key(ab >> 1)
+    assert cex0 == 0
+    assert (cex_ab & 1) == 1 or pol_ab

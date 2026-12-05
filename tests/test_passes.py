@@ -11,7 +11,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import circuits                                   # noqa: E402
+import tests.circuits as circuits                                # noqa: E402
 from src.core.aig import AIG                               # noqa: E402
 from src.passes.balance import balance                       # noqa: E402
 from src.passes.build_db import FULL, VAR_TT, build          # noqa: E402
@@ -19,6 +19,7 @@ from src.core.equivalence import verify                    # noqa: E402
 from src.core.parser_aag import parse_aag, read_aag, to_aag_string, write_aag   # noqa: E402
 from src.passes.rewrite import (cone_tt, enumerate_cuts, instantiate, rewrite,   # noqa: E402
                                 rewrite_zero_gain)
+from src.passes.sweep import sweep, sweep_no_cex             # noqa: E402
 from src.core.simulate import MASK64, output_words         # noqa: E402
 
 
@@ -248,10 +249,12 @@ def test_constant_and_degenerate():
 def test_pass_plugin_registry():
     from src.passes import PASS_REGISTRY, get_pass, list_passes, register_pass
 
-    assert set(list_passes()) >= {"balance", "rewrite", "rewrite_zero_gain"}
+    assert set(list_passes()) >= {"balance", "rewrite", "rewrite_zero_gain", "sweep"}
     assert "balance" in list_passes(tag="depth")
     assert set(list_passes(tag="rewriting")) == {"rewrite", "rewrite_zero_gain"}
+    assert "sweep" in list_passes(tag="sweeping")
     assert get_pass("balance") is balance
+    assert get_pass("sweep") is sweep
 
     @register_pass("_dummy_test_pass", tags=("custom",))
     def _dummy(aig, **kwargs):
@@ -262,6 +265,83 @@ def test_pass_plugin_registry():
         assert get_pass("_dummy_test_pass") is _dummy
     finally:
         PASS_REGISTRY.pop("_dummy_test_pass", None)
+
+
+# ---------------------------------------------------------------- sweep
+def test_sweep_merges_functionally_equivalent_and_inverted_nodes():
+    g = AIG()
+    a = g.add_input("a")
+    b = g.add_input("b")
+    # Build two functionally equivalent but structurally distinct subgraphs:
+    # f1 = a & b
+    f1 = g.and_gate(a, b)
+    # f2 = ~(~(a & b)) -> wait: use absorption/distribution so strash cannot fold it:
+    # f2 = a & ~(~a & ~b)  == a & (a | b) == a  (2 ANDs -> 0 ANDs!)
+    not_a_or_b = g.and_gate(a ^ 1, b ^ 1)
+    f2 = g.and_gate(a, not_a_or_b ^ 1)
+    # f3 = (a & b) & ~(a & ~b) == a & b  (identical to f1 up to extra gate)
+    a_and_nb = g.and_gate(a, b ^ 1)
+    f3 = g.and_gate(f1, a_and_nb ^ 1)
+    # f4 = ~(f1 ^ f3) == constant 1 (uses XOR of identical functions)
+    xor_same = g.and_gate(g.and_gate(f1, f3 ^ 1) ^ 1, g.and_gate(f1 ^ 1, f3) ^ 1) ^ 1
+    g.add_output(f2, "absorb")
+    g.add_output(f3, "equiv")
+    g.add_output(xor_same ^ 1, "const_zero")
+
+    before = g.num_ands()
+    h, st = sweep(g, reuse_cex=True)
+    check_invariants(h)
+    assert verify(g, h)
+    assert h.num_ands() < before
+    assert h.num_ands() <= 1, st
+    assert st["merges"] >= 1 and st["sat_calls"] >= 1
+
+
+def test_sweep_i2_counterexample_reuse_splits_false_twins():
+    # Wide AND gates of 12 inputs almost always evaluate to 0 under 64-bit random patterns,
+    # creating a large false-twin bucket with constant 0. Reusing SAT counterexamples
+    # splits them early and avoids quadratic pairwise SAT checks.
+    g = AIG()
+    xs = [g.add_input(f"x{i}") for i in range(12)]
+    ys = [g.add_input(f"y{i}") for i in range(12)]
+
+    def wide_and(lits):
+        acc = lits[0]
+        for lit in lits[1:]:
+            acc = g.and_gate(acc, lit)
+        return acc
+
+    # Multiple distinct 12-input products with different polarities -> all 0 on 1 random word
+    prods = []
+    for k in range(6):
+        lits = [xs[i] ^ (1 if (k >> (i % 3)) & 1 else 0) for i in range(12)]
+        prods.append(wide_and(lits))
+    for k in range(4):
+        lits = [ys[i] ^ (1 if k == i else 0) for i in range(12)]
+        prods.append(wide_and(lits))
+
+    # OR all products together so every product stays live
+    acc = prods[0]
+    for p in prods[1:]:
+        acc = g.and_gate(acc ^ 1, p ^ 1) ^ 1
+    g.add_output(acc, "out")
+
+    h_on, st_on = sweep(g, reuse_cex=True, n_words=1, seed=0)
+    h_off, st_off = sweep_no_cex(g, n_words=1, seed=0)
+    check_invariants(h_on)
+    check_invariants(h_off)
+    assert verify(g, h_on) and verify(g, h_off)
+    assert st_on["sat_calls"] < st_off["sat_calls"], (st_on, st_off)
+    assert st_on["cex_hits"] > 0, st_on
+
+
+def test_sweep_suite_is_acyclic_and_cec_verified():
+    for name, g in circuits.suite().items():
+        h, st = sweep(g, reuse_cex=True)
+        check_invariants(h)
+        assert verify(g, h), f"sweep CEC failed on {name}"
+        assert h.num_ands() <= g.num_ands(), f"sweep grew on {name}"
+        assert st["ands_after"] == h.num_ands()
 
 
 # ------------------------------------------------------------------ runner
