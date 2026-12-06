@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search-Based Circuit Reduction · L304</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+
+  <header class="hud">
+    <p class="brand">L304<span>AIG briefing</span></p>
+    <nav aria-label="Sections">
+      <a href="#open">Open</a>
+      <a href="#problem">Problem</a>
+      <a href="#aig">AIG</a>
+      <a href="#machine">Machine</a>
+      <a href="#passes">Passes</a>
+      <a href="#search">Search</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#ablations">Ablations</a>
+      <a href="#limits">Limits</a>
+      <a href="#crew">Crew</a>
+      <a href="#demo">Demo</a>
+    </nav>
+    <div class="rail">
+      <div class="rail-index" aria-hidden="true"><b id="rail-num">01</b><i> / 11</i></div>
+      <ol class="ticks" id="ticks"></ol>
+      <div class="hud-actions">
+        <button type="button" id="prev">Prev</button>
+        <button type="button" id="next">Next</button>
+      </div>
+      <p class="keys">Arrows move · F focus</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="open" class="section" tabindex="-1">
+      <div class="frame hero-layout">
+        <div class="hero-copy">
+        <p class="kicker">01</p>
+        <h1>SEARCH-BASED CIRCUIT REDUCTION</h1>
+        <p class="sub">Verified And-Inverter Graphs · budgeted pass-order search</p>
+        <p class="course">L304 Artificial Intelligence</p>
+        <p class="lede">Fixed synthesis recipes leave area and depth on the table because the order of sound passes changes the result.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#problem">Enter the brief</a>
+          <a class="btn" href="#demo">Jump to demo</a>
+        </div>
+        <p class="scope">Combinational circuits only.</p>
+        <ul class="chips" aria-label="Course mapping">
+          <li class="map-chip"><b class="level">Main</b><span>Problem solving by search. Hill climbing and simulated annealing over pass sequences.</span></li>
+          <li class="map-chip"><b class="level high">High</b><span>Automated reasoning. Tseitin CNF, SAT miter, Glucose4 UNSAT proofs.</span></li>
+          <li class="map-chip"><b class="level med">Medium</b><span>Planning. Pass sequencing as state-space planning.</span></li>
+          <li class="map-chip"><b class="level low">Low</b><span>Reasoning under uncertainty. Random 64-bit signatures filter candidate equivalent nodes before SAT.</span></li>
+        </ul>
+        </div>
+        <div class="hero-visual scan panel bracketed" id="hero-visual">
+            <div class="hero-meta">
+              <div>
+                <span class="lbl">Teaching sketch</span>
+                <span class="lbl">f = (a ∧ b) ∨ (a ∧ c)</span>
+              </div>
+              <div>
+                <span class="lbl">AND gates</span>
+                <div class="big-num" id="hero-count">3</div>
+              </div>
+            </div>
+            <svg id="hero-graph" class="aig" role="img" aria-label="And-inverter graph of (a and b) or (a and c), three AND gates."></svg>
+            <p class="expr">OR-of-ANDs · ¬(¬(a∧b) ∧ ¬(a∧c)) · counter reads 3</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">02</p>
+        <h2>The phase-ordering problem</h2>
+        <p class="lede">Each pass is sound. The circuit that comes out still depends on the order they run. That order is the phase-ordering problem.</p>
+        <div class="grid-3">
+          <article class="panel">
+            <p class="claim-no">01</p>
+            <p>Balance before rewrite exposes different 3-input cuts than rewrite before balance.</p>
+          </article>
+          <article class="panel">
+            <p class="claim-no">02</p>
+            <p>Zero-gain rewrite (gain = 0) reshapes topology so a later pass can cut area.</p>
+          </article>
+          <article class="panel bracketed">
+            <p class="claim-no">03</p>
+            <p>SAT sweeping merges functionally equivalent nodes that appear on different structural paths.</p>
+          </article>
+        </div>
+        <div class="explosion">
+          <div>
+            <span class="lbl">Alphabet Σ</span>
+            <div class="big-num hot">4</div>
+          </div>
+          <div>
+            <span class="lbl">Length L</span>
+            <div class="big-num">≤ 15</div>
+          </div>
+          <div>
+            <span class="lbl">Length-15 slice</span>
+            <div class="big-num">4<sup>15</sup></div>
+          </div>
+        </div>
+        <p class="lede" style="margin-top:14px">Exhaustive search is infeasible. The project searches under a hard evaluation budget. Search does not always win. The measured comparison is in Evidence.</p>
+        <p class="fine">Σ = { balance, rewrite, rewrite_zero_gain, sweep }. A sequence s = (p1, …, pL), 1 ≤ L ≤ 15, is a plan.</p>
+      </div>
+    </section>
+
+    <section id="aig" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">03</p>
+        <h2>What an AIG is</h2>
+        <ul class="facts">
+          <li>Nodes are 2-input AND gates. Edges may be inverted.</li>
+          <li>Signals are literals: node id plus an inversion bit. Constant 0 is FALSE. Constant 1 is TRUE.</li>
+          <li>Local identities the engine folds before hashing: x∧0 = 0, x∧1 = x, x∧x = x, x∧¬x = 0.</li>
+          <li>Fanins of every AND have lower node ids. That is the topological invariant.</li>
+        </ul>
+        <div class="panel bracketed">
+          <div class="row" role="group" aria-label="Inputs A B C">
+            <button type="button" class="btn toggle" data-toy="a" aria-pressed="true">A <b>1</b></button>
+            <button type="button" class="btn toggle" data-toy="b" aria-pressed="true">B <b>1</b></button>
+            <button type="button" class="btn toggle" data-toy="c" aria-pressed="false">C <b>0</b></button>
+            <span class="bit">f <b id="toy-f">1</b></span>
+            <span class="lbl">AND</span>
+            <span class="big-num" id="toy-ands" style="font-size:36px">3</span>
+            <button type="button" class="btn btn-primary" id="toy-rewrite">Rewrite</button>
+            <button type="button" class="btn" id="toy-reset">Reset</button>
+            <span class="pill is-wait" id="toy-pill">CEC —</span>
+          </div>
+          <p class="legend">Bright signal = 1. Magenta edge = inversion. Same toggles drive both drawings.</p>
+          <div class="graphs">
+            <figure>
+              <svg id="toy-live" class="aig" role="img" aria-labelledby="toy-alt"></svg>
+              <figcaption id="toy-left-cap">OR-of-ANDs · ¬(¬(a∧b) ∧ ¬(a∧c)) · 3 AND gates</figcaption>
+            </figure>
+            <figure>
+              <svg id="toy-fac" class="aig" role="img" aria-label="Factored form a and (b or c), two AND gates."></svg>
+              <figcaption>Factored · a ∧ (b ∨ c) · 2 AND gates</figcaption>
+            </figure>
+          </div>
+          <p class="sr-only" id="toy-alt">OR-of-ANDs form, 3 AND gates. The factored form beside it uses 2. Functions match on all 8 inputs.</p>
+          <p class="fine">Teaching example. Same circuit as benchmarks/demo_3gate.aag. Not a benchmark result. The pill is a check of the two drawings, not a Glucose4 call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="machine" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">04</p>
+        <h2>The machine</h2>
+        <p class="lede">Four modules. Open one at a time. Nothing is accepted on trust.</p>
+        <div class="mod-list" role="group" aria-label="Modules">
+          <button type="button" id="mod-core" aria-expanded="false" aria-controls="drawer-core"><strong>CORE</strong><small>AIG and I/O</small></button>
+          <button type="button" id="mod-passes" aria-expanded="false" aria-controls="drawer-passes"><strong>PASSES</strong><small>Plugin registry</small></button>
+          <button type="button" id="mod-search" aria-expanded="false" aria-controls="drawer-search"><strong>SEARCH</strong><small>Plans and budget</small></button>
+          <button type="button" id="mod-verify" aria-expanded="false" aria-controls="drawer-verify"><strong>VERIFY</strong><small>SAT miter</small></button>
+        </div>
+        <div class="panel drawer bracketed" id="drawer-core" hidden>
+          <h3>CORE</h3>
+          <p>AIG, ASCII AIGER in and out, 64-bit simulation pool, checkpoint and rollback.</p>
+        </div>
+        <div class="panel drawer" id="drawer-passes" hidden>
+          <h3>PASSES</h3>
+          <p>Plugin registry. Contract: pass(aig) → (new_aig, stats) with sat_calls, ands and depth before and after.</p>
+        </div>
+        <div class="panel drawer" id="drawer-search" hidden>
+          <h3>SEARCH</h3>
+          <p>Sequences, neighbors, cost, budget, four algorithms.</p>
+        </div>
+        <div class="panel drawer" id="drawer-verify" hidden>
+          <h3>VERIFY</h3>
+          <p>After every pass and every sequence, a SAT miter must return UNSAT. A failed CEC aborts. Nothing is accepted on trust.</p>
+        </div>
+        <ol class="flow" aria-label="Data flow">
+          <li>.aag file</li>
+          <li>AIG</li>
+          <li>pass sequence</li>
+          <li>optimized AIG</li>
+          <li>CEC</li>
+          <li>cost</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="passes" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">05</p>
+        <h2>The four operators</h2>
+        <div class="pass-select" role="tablist" aria-label="Passes">
+          <button type="button" class="chip" role="tab" id="tab-balance" data-pass="balance" aria-selected="true" aria-controls="body-balance"><span class="tag">BL</span> balance</button>
+          <button type="button" class="chip" role="tab" id="tab-rewrite" data-pass="rewrite" aria-selected="false" aria-controls="body-rewrite"><span class="tag">RW</span> rewrite</button>
+          <button type="button" class="chip" role="tab" id="tab-zg" data-pass="rewrite_zero_gain" aria-selected="false" aria-controls="body-zg"><span class="tag">ZG</span> rewrite_zero_gain</button>
+          <button type="button" class="chip" role="tab" id="tab-sweep" data-pass="sweep" aria-selected="false" aria-controls="body-sweep"><span class="tag">SW</span> sweep</button>
+        </div>
+        <div class="panel bracketed pass-body" id="body-balance" role="tabpanel" aria-labelledby="tab-balance">
+          <h3>balance <span class="tag tag-balance">BL</span></h3>
+          <p>Tags: depth, structural.</p>
+          <p>Rebuilds AND trees to minimum depth with a min-heap of leaf arrival levels. Does not duplicate shared logic. Does not increase gate count.</p>
+        </div>
+        <div class="panel pass-body" id="body-rewrite" role="tabpanel" aria-labelledby="tab-rewrite" hidden>
+          <h3>rewrite <span class="tag tag-rewrite">RW</span></h3>
+          <p>Tags: area, rewriting.</p>
+          <p>Topological walk. k-feasible cuts with k ≤ 3 and at most 12 cuts. An 8-bit truth table on the cut. A free-gate estimate in the maximum fanout-free cone. Dry-run cost via checkpoint and rollback. Accepts only gain &gt; 0.</p>
+          <p>The 256-entry 3-input table is a good heuristic, not a proven global optimum. Up to 4 alternatives per truth table.</p>
+        </div>
+        <div class="panel pass-body" id="body-zg" role="tabpanel" aria-labelledby="tab-zg" hidden>
+          <h3>rewrite_zero_gain <span class="tag tag-zg">ZG</span></h3>
+          <p>Tags: area, rewriting, zero-gain.</p>
+          <p>Same rewriter. Also accepts gain = 0, to escape local minima.</p>
+        </div>
+        <div class="panel pass-body" id="body-sweep" role="tabpanel" aria-labelledby="tab-sweep" hidden>
+          <h3>sweep <span class="tag tag-sweep">SW</span></h3>
+          <p>Tags: area, equivalence, sweeping.</p>
+          <p>Simulation signatures bucket candidate equivalent nodes. An incremental SAT solver checks each pair. Later nodes merge into earlier representatives, so the merge cannot create a cycle.</p>
+          <p>Counterexample reuse (ablation I2) adds each SAT model back into the simulation pool and splits false twins before the next query.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="search" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">06</p>
+        <h2>Search as planning</h2>
+        <p class="lede">The contribution is the search layer. A sequence is a plan. This strip is an illustration. It does not run the Python engine.</p>
+        <div class="panel bracketed">
+          <div class="strip" id="plan-strip" aria-live="polite"></div>
+          <p class="fine" id="plan-len"></p>
+          <div class="row">
+            <button type="button" class="btn" id="plan-insert">Insert</button>
+            <button type="button" class="btn" id="plan-delete">Delete</button>
+          </div>
+          <p class="fine">Click a chip to cycle the operator. Insert stops at length 15. Delete stops at length 1.</p>
+        </div>
+        <h3 class="lbl" style="margin-top:16px">Neighbor moves</h3>
+        <ul class="moves">
+          <li>Change one pass.</li>
+          <li>Swap two positions.</li>
+          <li>Insert, up to length 15.</li>
+          <li>Delete, down to length 1.</li>
+        </ul>
+        <div class="panel" style="margin-top:12px">
+          <pre class="formula">cost = α · (ANDs_final / ANDs_initial)
+     + β · (Depth_final / Depth_initial)
+     + γ · runtime</pre>
+          <p class="fine">Defaults: α = 1, β = 1, γ = 0. Runtime is logged, not optimized.</p>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <article class="panel algo">
+            <h3>Fixed script</h3>
+            <p>balance → rewrite → sweep, tiled, lengths 10–15. 6 deterministic evaluations.</p>
+          </article>
+          <article class="panel algo">
+            <h3>Random search</h3>
+            <p>Independent random sequences until the budget ends.</p>
+          </article>
+          <article class="panel algo">
+            <h3>Hill climbing</h3>
+            <p>Accept only strictly better neighbors. After 6 non-improving proposals, restart from a new random sequence.</p>
+          </article>
+          <article class="panel algo">
+            <h3>Simulated annealing</h3>
+            <p>One start. t0 = 0.05, cooling = 0.85, t_min = 1e-4, one step per temperature. Early uphill moves, then greedy.</p>
+          </article>
+        </div>
+        <div class="fair" aria-label="Shared evaluation rules">
+          <span class="budget" aria-hidden="true" id="budget-marks"></span>
+          <p class="fine" style="margin:0">Budget 30. Same weights. Seeds 0–4. CEC required on every evaluation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">07</p>
+        <h2>Evidence</h2>
+        <p class="lede">Original, fixed script, and best of random / hill climbing / simulated annealing. Means are omitted here on purpose.</p>
+        <div class="selector" id="circuit-select" role="group" aria-label="Circuit"></div>
+        <div class="panel bracketed" id="evidence-panel">
+          <p class="lbl" id="ev-group">Train</p>
+          <h3 id="ev-name" style="font-family:var(--display);letter-spacing:0.08em;margin:0 0 10px">ctrl</h3>
+          <div class="statgrid">
+            <div><span class="lbl">Original</span><strong id="ev-orig">174 / 10</strong></div>
+            <div><span class="lbl">Fixed script</span><strong id="ev-fixed">133 / 9</strong></div>
+            <div><span class="lbl" id="ev-best-label">Best of random / HC / SA</span><strong id="ev-best">130 / 9</strong></div>
+          </div>
+          <div class="deltas">
+            <div class="delta"><span class="lbl">AND reduction</span><b id="ev-and" class="delta-pos">25.29%</b></div>
+            <div class="delta"><span class="lbl">Depth reduction</span><b id="ev-dep" class="delta-pos">10.00%</b></div>
+          </div>
+          <p class="fine" id="ev-note"></p>
+        </div>
+        <div class="callouts">
+          <article class="panel"><p>Searched orderings beat the fixed script on 4 of 9 searched circuits: ctrl, priority, router, and i2c. The gate wins are small (1–3 ANDs) except where the fixed script was already close.</p></article>
+          <article class="panel"><p>Random search matches or slightly beats hill climbing and annealing on those circuits. Under 30 evaluations and only 4 passes, many sequences reach the same structural fixed point.</p></article>
+          <article class="panel"><p>adder and dec do not shrink. A 3-input cut cannot invent a carry-lookahead adder. A depth-3 decoder has nothing to rewrite.</p></article>
+        </div>
+        <p class="lede" style="margin-top:14px">The best sequence found on router, applied unchanged, reproduces the direct-search reductions on the unseen circuits and still passes CEC. On i2c it reaches 1260 ANDs, beating the fixed script’s 1263 without searching on i2c.</p>
+        <p class="fine">ABC unavailable on the evaluation machine.</p>
+        <div class="shots">
+          <figure>
+            <button type="button" class="shot" data-caption="Best normalized cost versus evaluation index under the shared budget of 30, against the fixed script.">
+              <img src="../plots/convergence.png" alt="Line charts of best normalized cost versus evaluation for ctrl, int2float, priority, and i2c. Fixed script is a dashed line. Random search, hill climbing, and simulated annealing are solid lines.">
+            </button>
+            <figcaption>Best normalized cost versus evaluation index under the shared budget of 30, against the fixed script.</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="shot" data-caption="Mean AND-count and depth reduction by method. Where search beats the fixed script, the margin stays small.">
+              <img src="../plots/reduction_by_method.png" alt="Bar charts of mean percent AND reduction and mean percent depth reduction by fixed script, random search, hill climbing, and simulated annealing.">
+            </button>
+            <figcaption>Mean AND-count and depth reduction by method. Where search beats the fixed script, the margin stays small.</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="shot" data-caption="Normalized area versus depth across the beta sweep. Final hill-climbing and annealing points coincide, while visited points still move through intermediate pairs.">
+              <img src="../plots/pareto_area_depth.png" alt="Scatter plots of normalized depth versus normalized area for ctrl, int2float, priority, and router.">
+            </button>
+            <figcaption>Normalized area versus depth across the β sweep. Final hill-climbing and annealing points coincide, while visited points still move through intermediate pairs.</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="shot" data-caption="SAT calls while sweeping, with and without counterexample reuse. The merges do not change. On priority the call count falls from 18,171 to 121.">
+              <img src="../plots/ablation_i2_sweep.png" alt="Log-scale bar chart of SAT solver calls during sweeping with and without counterexample reuse.">
+            </button>
+            <figcaption>SAT calls while sweeping, with and without counterexample reuse. The merges do not change. On priority the call count falls from 18,171 to 121.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="ablations" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">08</p>
+        <h2>Ablations</h2>
+        <div class="tabs" role="tablist" aria-label="Ablations">
+          <button type="button" role="tab" id="tab-i1" aria-selected="true" aria-controls="panel-i1">I1 Zero-gain</button>
+          <button type="button" role="tab" id="tab-i2" aria-selected="false" aria-controls="panel-i2">I2 Reuse</button>
+          <button type="button" role="tab" id="tab-i3" aria-selected="false" aria-controls="panel-i3">I3 Ordering</button>
+          <button type="button" role="tab" id="tab-i4" aria-selected="false" aria-controls="panel-i4">I4 Weights</button>
+        </div>
+        <article class="panel bracketed" id="panel-i1" role="tabpanel" aria-labelledby="tab-i1">
+          <h3>Decision: keep zero-gain inside search, not as a lone rewrite.</h3>
+          <p>A single rewrite never improves by accepting gain = 0.</p>
+          <p>Inside search, zero-gain helps hill climbing on ctrl (132.20 → 130.00 ANDs), priority (840.40 → 840.20), and router (249.60 → 249.20). Simulated annealing on ctrl: 132.00 → 130.60.</p>
+        </article>
+        <article class="panel" id="panel-i2" role="tabpanel" aria-labelledby="tab-i2" hidden>
+          <h3>Decision: reuse counterexamples. Same merges, fewer SAT calls.</h3>
+          <p>Priority: 18,171 → 121 calls (150×) and 8.32 s → 0.036 s.</p>
+          <p>Also dec 79×, i2c 69×, router 48×. The merges do not change.</p>
+        </article>
+        <article class="panel" id="panel-i3" role="tabpanel" aria-labelledby="tab-i3" hidden>
+          <h3>Decision: this is the comparison in Evidence.</h3>
+          <p>The fixed script is the control. The question is whether search finds a better order under the same budget.</p>
+        </article>
+        <article class="panel" id="panel-i4" role="tabpanel" aria-labelledby="tab-i4" hidden>
+          <h3>Decision: this pass set has no area–depth fight at the optimum.</h3>
+          <p>Sweep β in {0, 0.25, 0.5, 1, 2} at α = 1. Hill climbing and annealing land on the same (ANDs, depth) corner for every β on all five training circuits.</p>
+          <p>Balance does not add gates. Rewrite and sweep do not spend area to buy depth. Trajectories still move through intermediate area–depth points.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="limits" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">09</p>
+        <h2>Limits and next</h2>
+        <ol class="limits">
+          <li>One wrong inversion bit corrupts the Boolean function without breaking graph shape. CEC after every step is mandatory.</li>
+          <li>Sweeping must merge a later node into an earlier one or it can create a combinational cycle.</li>
+          <li>Pure Python is for circuits under about 5,000 ANDs. ABC in C++ is milliseconds. This engine is not.</li>
+          <li>Local 3-input cuts cannot do global arithmetic restructuring.</li>
+          <li>Combinational only. No flip-flops. ABC binary was absent, so ABC columns are unavailable, not estimated.</li>
+        </ol>
+        <h3 class="lbl" style="margin-top:18px">Future work · not done</h3>
+        <ul class="quiet">
+          <li>4-input NPN exact synthesis</li>
+          <li>Technology mapping</li>
+          <li>DRAT/LRAT certificates</li>
+          <li>GPU simulation</li>
+          <li>Sequential circuits</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="crew" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">10</p>
+        <h2>Crew</h2>
+        <div class="crew">
+          <article class="panel">
+            <h3 class="who">Vedant</h3>
+            <p class="field">ECE · logic synthesis and hardware</p>
+            <p>AIGER parser, balance, 3-input rewrite DB, cut rewrite, 3-gate demo circuit, zero-gain toggle, EPFL ingestion.</p>
+          </article>
+          <article class="panel">
+            <h3 class="who">Sujal</h3>
+            <p class="field">DSAI · verified AIG engine and SAT sweeping</p>
+            <p>AIG with constant propagation and structural hashing, 64-bit simulation pool, Tseitin SAT miter, SAT sweeper, counterexample reuse.</p>
+          </article>
+          <article class="panel">
+            <h3 class="who">Tanmay</h3>
+            <p class="field">DSAI · search layer</p>
+            <p>Sequence encoding, multi-objective cost, verified evaluator and budget guard, fixed / random / hill climb / simulated annealing.</p>
+          </article>
+          <article class="panel bracketed">
+            <h3 class="who">Harshit</h3>
+            <p class="field">CSE · evaluation</p>
+            <p>ABC wrapper, benchmark runner, ablations, plots, live demo script, report.</p>
+          </article>
+        </div>
+        <pre class="term">pytest -v
+python demo.py
+python run_benchmarks.py
+python plot_results.py</pre>
+        <p class="fine">48 tests pass. Every reported row has CEC = PASS.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="section" tabindex="-1">
+      <div class="frame">
+        <p class="kicker">11 · Demo</p>
+        <h2>Interactive demo</h2>
+        <div class="instrument">
+          <div class="demo-stage panel bracketed" id="demo-stage">
+            <div class="stage-readout">
+              <div>
+                <span class="lbl" id="demo-mode">Teaching circuit</span>
+                <span class="lbl" id="demo-expr">f = (a ∧ b) ∨ (a ∧ c)</span>
+              </div>
+              <div class="row" style="gap:16px">
+                <div>
+                  <span class="lbl">AND</span>
+                  <div class="big-num" id="demo-ands">3</div>
+                </div>
+                <div>
+                  <span class="lbl">Depth</span>
+                  <div class="big-num" id="demo-depth" style="text-shadow:none;color:var(--text)">2</div>
+                </div>
+              </div>
+            </div>
+            <svg id="demo-graph" class="aig" role="img" aria-labelledby="demo-alt"></svg>
+            <div id="demo-miles" class="miles" hidden></div>
+            <p class="stage-note" id="demo-status">Queue a pass. Only rewrite changes this picture.</p>
+            <p class="sr-only" id="demo-alt">3 AND gates. OR-of-ANDs form of (a and b) or (a and c). Functions match on all 8 inputs.</p>
+          </div>
+          <div class="deck">
+            <div class="row">
+              <label class="lbl" for="demo-circuit">Circuit</label>
+              <select id="demo-circuit" class="circuit">
+                <option value="gate3">3-gate · teaching</option>
+                <option value="ctrl">ctrl · recorded trace</option>
+                <option value="router">router · recorded trace</option>
+                <option value="i2c">i2c · recorded trace</option>
+              </select>
+              <span class="pill is-pass" id="demo-badge">8/8 input combinations match</span>
+            </div>
+            <div class="row" id="demo-toggles" role="group" aria-label="Inputs">
+              <button type="button" class="btn toggle" data-in="a" aria-pressed="true">A <b>1</b></button>
+              <button type="button" class="btn toggle" data-in="b" aria-pressed="true">B <b>1</b></button>
+              <button type="button" class="btn toggle" data-in="c" aria-pressed="false">C <b>0</b></button>
+              <span class="bit">OR-of-ANDs <b id="out-sop">1</b></span>
+              <span class="bit">Factored <b id="out-fac">1</b></span>
+            </div>
+            <div class="row" id="pass-tray" role="group" aria-label="Pass tray">
+              <button type="button" class="chip" data-queue="balance"><span class="tag">BL</span> balance</button>
+              <button type="button" class="chip" data-queue="rewrite"><span class="tag">RW</span> rewrite</button>
+              <button type="button" class="chip" data-queue="rewrite_zero_gain"><span class="tag">ZG</span> rewrite_zero_gain</button>
+              <button type="button" class="chip" data-queue="sweep"><span class="tag">SW</span> sweep</button>
+            </div>
+            <div class="strip" id="demo-queue" aria-label="Queued passes"></div>
+            <div class="strip" id="demo-trace" hidden></div>
+            <div class="row">
+              <button type="button" class="btn" id="demo-step">Step</button>
+              <button type="button" class="btn btn-primary" id="demo-run">Run</button>
+              <button type="button" class="btn" id="demo-reset">Reset</button>
+            </div>
+            <p class="fine" id="demo-keys">1–4 queue a pass · Enter run · Space step · Backspace pop · R reset</p>
+            <p class="summary" id="demo-summary" hidden></p>
+            <div class="table-wrap" id="table-wrap">
+              <table id="demo-table">
+                <caption class="sr-only">All 8 input combinations. Both Boolean forms.</caption>
+                <thead>
+                  <tr><th>A</th><th>B</th><th>C</th><th>OR-of-ANDs</th><th>Factored</th><th>Match</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <ol class="log" id="demo-log" aria-live="polite"></ol>
+            <p class="fine" id="demo-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="site-footer">L304 · combinational AIG · every published row CEC-verified · ABC not run on this host.</p>
+
+  <div class="dock">
+    <button type="button" id="dock-prev">Prev</button>
+    <button type="button" id="dock-run" hidden>Run</button>
+    <button type="button" id="dock-next">Next</button>
+  </div>
+
+  <dialog id="lightbox">
+    <button type="button" class="btn" id="lightbox-close">Close</button>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-cap"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
