@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search-Based Circuit Reduction — Brief Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #F7F3EB;
+      --panel: #FFFBF2;
+      --panel2: #F1EBE0;
+      --ink: #2E2E2E;
+      --muted: #6B6459;
+      --teal: #2A8FA8;
+      --violet: #8B6BAF;
+      --green: #5A9A6A;
+      --amber: #C9A227;
+      --rose: #C46B6B;
+      --line: rgba(46, 46, 46, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--violet));
+      width: 0%;
+      z-index: 50;
+      transition: width .3s ease;
+    }
+
+    #deck {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 2.6rem 3.4rem 4.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity .3s ease, transform .3s ease, visibility .3s;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: var(--line);
+    }
+
+    .slide::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: .68rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(42, 143, 168, .08);
+      border: 1px solid rgba(42, 143, 168, .25);
+      padding: .22rem .7rem;
+      margin-bottom: .7rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.1;
+      margin: .1rem 0 .5rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      line-height: 1.15;
+      margin: 0 0 .7rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    h3 {
+      font-size: .95rem;
+      margin: 0 0 .35rem;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    p,
+    li {
+      font-size: .92rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .lede {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 900px;
+      margin: 0 0 .9rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: .7rem;
+    }
+
+    .g2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .g3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media(max-width:900px) {
+
+      .g2,
+      .g3 {
+        grid-template-columns: 1fr;
+      }
+
+      .slide {
+        padding: 1.6rem 1.1rem 4.4rem;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: .8rem .95rem;
+    }
+
+    .card h3 {
+      margin-bottom: .3rem;
+    }
+
+    .card p {
+      font-size: .86rem;
+      margin: .2rem 0;
+      color: var(--muted);
+    }
+
+    .card b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    ul.clean {
+      margin: .3rem 0 0 1rem;
+      padding: 0;
+    }
+
+    ul.clean li {
+      margin: .22rem 0;
+      font-size: .88rem;
+      color: var(--ink);
+    }
+
+    ul.clean li b {
+      font-weight: 700;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .85em;
+      background: rgba(42, 143, 168, .1);
+      border: 1px solid rgba(42, 143, 168, .2);
+      padding: .05em .35em;
+      color: #1F6B7E;
+      font-weight: 600;
+    }
+
+    pre {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      padding: .75rem .9rem;
+      overflow-x: auto;
+      margin: .45rem 0;
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #3A3A3A;
+      font-size: .78rem;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    .mermaid {
+      background: transparent;
+      border: none;
+      padding: .3rem 0;
+      margin: .4rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .formula {
+      font-family: ui-monospace, monospace;
+      font-size: .9rem;
+      background: rgba(42, 143, 168, .08);
+      border: 1px solid rgba(42, 143, 168, .22);
+      padding: .55rem .7rem;
+      margin: .45rem 0;
+      color: #1F6B7E;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: .4rem 0;
+      font-size: .85rem;
+    }
+
+    th,
+    td {
+      padding: .4rem .6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(241, 235, 224, .6);
+    }
+
+    td b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem;
+      align-items: start;
+    }
+
+    @media(max-width:900px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stepnum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.4rem;
+      height: 1.4rem;
+      background: rgba(42, 143, 168, .15);
+      color: var(--teal);
+      font-size: .75rem;
+      font-weight: 800;
+      margin-right: .4rem;
+      border: 1px solid rgba(42, 143, 168, .3);
+      flex-shrink: 0;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      z-index: 40;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: .35rem .55rem;
+    }
+
+    nav button {
+      background: rgba(42, 143, 168, .1);
+      color: var(--teal);
+      border: 1px solid rgba(42, 143, 168, .25);
+      width: 1.9rem;
+      height: 1.9rem;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+      font-family: inherit;
+    }
+
+    nav button:hover {
+      background: rgba(42, 143, 168, .2);
+      border-color: rgba(42, 143, 168, .45);
+    }
+
+    #counter {
+      font-size: .78rem;
+      color: var(--muted);
+      min-width: 52px;
+      text-align: center;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1.2rem;
+      font-size: .72rem;
+      color: var(--muted);
+      z-index: 40;
+      font-weight: 600;
+    }
+
+    .footer-credit {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 1.2rem;
+      font-size: .7rem;
+      color: var(--muted);
+      z-index: 40;
+      font-weight: 600;
+      max-width: 34vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin: 1.4rem auto 0;
+      max-width: 340px;
+    }
+
+    .team-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: .65rem 1.2rem;
+      text-align: center;
+    }
+
+    .team-card b {
+      font-size: .95rem;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0;
+    }
+
+    .plot-img {
+      width: 100%;
+      max-height: 310px;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    @media(max-width:700px) {
+
+      .hint,
+      .footer-credit {
+        display: none;
+      }
+    }
+
+    ::selection {
+      background: rgba(42, 143, 168, .25);
+      color: var(--ink);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="progress"></div>
+  <div id="deck">
+
+    <!-- ============ SLIDE 1: TITLE / INTRO ============ -->
+    <section class="slide active">
+      <div class="wrap" style="text-align:center;">
+        <div class="tag">Project Presentation</div>
+        <h1 style="font-size:3rem;margin:.3rem 0 .7rem;">Search-Based Circuit Reduction</h1>
+        <p class="lede" style="margin:0 auto 1.4rem;max-width:760px;">Verified And-Inverter Graph (AIG) Logic
+          Optimization with SAT Equivalence Checking &amp; Metaheuristic Pass-Ordering Search</p>
+
+        <div class="team-grid">
+          <div class="team-card"><b>Harshit Kandpal</b></div>
+          <div class="team-card"><b>Sujal</b></div>
+          <div class="team-card"><b>Vedant</b></div>
+          <div class="team-card"><b>Tanmay</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2: OVERVIEW ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Overview</div>
+        <h2>Pipeline &amp; the phase-ordering problem</h2>
+        <p class="lede">A three-stage pipeline that shrinks digital circuits without changing their function: represent,
+          optimize, then search over the order in which optimization passes run.</p>
+
+        <div class="split">
+          <div>
+            <div class="mermaid">
+              flowchart LR
+              A["Original<br />Circuit"] --> B["AIG<br />Core"]
+              B --> C["Optimization<br />Passes"]
+              C --> D["Search<br />Layer"]
+              D --> E["Verified<br />Result"]
+              style A fill:#FFFBF2,stroke:#2A8FA8,color:#2E2E2E
+              style E fill:#E8F0E4,stroke:#5A9A6A,color:#2E2E2E
+              style B fill:#FFFBF2,stroke:#8B6BAF,color:#2E2E2E
+              style C fill:#FFFBF2,stroke:#C9A227,color:#2E2E2E
+              style D fill:#FFFBF2,stroke:#C46B6B,color:#2E2E2E
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>The core problem — phase ordering</h3>
+              <p>Four sound passes (balance, rewrite, rewrite_zero_gain, sweep) can be applied in any order. Different
+                orders expose different cuts and equivalences, so <b>the order changes the final result</b>.</p>
+              <p>With sequences of length 15, there are <b>4<sup>15</sup> ≈ 10<sup>9</sup></b> possibilities —
+                exhaustive search is out.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-top:.6rem;">
+          <div class="card">
+            <h3>Stage 1 — Verified AIG</h3>
+            <p>And-Inverter Graph, 64-bit simulation, SAT miter, checkpoint/rollback. <b>Guarantees correctness.</b></p>
+          </div>
+          <div class="card">
+            <h3>Stage 2 — Passes</h3>
+            <p>Balance, rewrite (truth tables + MFFC), zero-gain rewrite, SAT sweep. <b>Reduces area and depth.</b></p>
+          </div>
+          <div class="card">
+            <h3>Stage 3 — Search</h3>
+            <p>State encoding, cost function, verified evaluator, four algorithms. <b>Finds the best pass order.</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2: AIG CORE ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Stage 1 — AIG Core</div>
+        <h2>Representation, hashing, simulation, undo</h2>
+        <p class="lede">Everything downstream depends on a clean representation. An AIG stores only AND nodes; inversion
+          is a property of the edge, not a gate.</p>
+
+        <div class="split">
+          <div>
+            <div class="card">
+              <h3>Literals &amp; structural hashing</h3>
+              <div class="formula">literal = 2 × node_id + invert_bit</div>
+              <p>An integer encodes both the node and whether its edge is inverted. <code>5 → node 2, inverted</code>.
+              </p>
+              <p>Identical AND gates are <b>reused, never duplicated</b>: the pair of input literals is the hash key,
+                and commutativity is handled by sorting before lookup.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>64-bit simulation</h3>
+              <p>One integer holds 64 independent input assignments. One AND instruction evaluates 64 simulations at
+                once.</p>
+              <pre><code>A = 1010 1010 ...
+B = 1100 1100 ...
+A &amp; B = 1000 1000 ...
+   ↑ each bit = one test</code></pre>
+              <p>Used as a <b>cheap filter</b> — matching signatures suggest equivalence, but do not prove it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:.5rem;">
+          <h3>Checkpoint &amp; rollback</h3>
+          <p>Passes may build temporary gates purely to <i>measure</i> a candidate. If the candidate loses, those gates
+            must vanish:</p>
+          <pre><code>cp = len(self.fanins)          # snapshot
+...
+while len(self.fanins) &gt; cp:  # undo
+    key = self.fanins.pop(); self.level.pop(); del self._strash[key]</code></pre>
+          <p>Rollback only removes AND nodes added after the checkpoint — primary inputs are never crossed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3: SAT VERIFICATION ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Stage 1 — SAT Verification</div>
+        <h2>How do we know the result is correct?</h2>
+        <p class="lede">The optimizer must never change function. We ask the SAT solver the opposite question: <i>can
+            the original and the optimized circuit ever differ?</i></p>
+
+        <div class="split">
+          <div>
+            <div class="mermaid">
+              flowchart TD
+              IN["Shared inputs"] --> F["Original F"]
+              IN --> G["Optimized G"]
+              F --> X{{"M = F ⊕ G"}}
+              G --> X
+              X --> S{"SAT solver"}
+              S -->|UNSAT| EQ["Equivalent ✓"]
+              S -->|SAT| NE["Counterexample ✗"]
+              style EQ fill:#E8F0E4,stroke:#5A9A6A,color:#2E2E2E
+              style NE fill:#F5E4E4,stroke:#C46B6B,color:#2E2E2E
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>Encoding an AND gate</h3>
+              <p>Each gate becomes a SAT variable with three clauses forcing the AND relation:</p>
+              <pre><code>g = a ∧ b  becomes
+(¬g ∨ a)  (¬g ∨ b)  (g ∨ ¬a ∨ ¬b)</code></pre>
+            </div>
+            <div class="card" style="margin-top:.5rem;">
+              <h3>The decision</h3>
+              <pre><code>return not solver.solve()</code></pre>
+              <p><b>UNSAT</b> — no counterexample exists, so the circuits are equivalent. <b>SAT</b> — a counterexample
+                exists, so we reject the candidate.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:.6rem;font-size:.85rem;"><b>Key distinction:</b> truth tables in Stage 2
+          match small 3-input functions locally. SAT is what formally proves the <i>whole circuit</i> is preserved.</p>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4: OPTIMIZATION PASSES ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Stage 2 — Passes</div>
+        <h2>Four passes, four different jobs</h2>
+        <p class="lede">Each pass manipulates the AIG in a different way. Together they expose opportunities that no
+          single pass could find alone.</p>
+
+        <div class="mermaid">
+          flowchart LR
+          B["balance<br /><small>depth ↓</small>"] --> R["rewrite<br /><small>AND count ↓</small>"]
+          R --> Z["rewrite_zero_gain<br /><small>expose future gains</small>"]
+          Z --> S["sweep<br /><small>merge equivalents</small>"]
+          style B fill:#FFFBF2,stroke:#2A8FA8,color:#2E2E2E
+          style R fill:#F0E8F5,stroke:#8B6BAF,color:#2E2E2E
+          style Z fill:#FFF7E0,stroke:#C9A227,color:#2E2E2E
+          style S fill:#E8F0E4,stroke:#5A9A6A,color:#2E2E2E
+        </div>
+
+        <div class="split" style="margin-top:.5rem;">
+          <div>
+            <div class="card">
+              <h3>balance</h3>
+              <p>Rebuilds AND trees with a heap that always combines the two shallowest signals. Same function,
+                <b>shallower depth</b>.</p>
+            </div>
+            <div class="card" style="margin-top:.5rem;">
+              <h3>rewrite (the core)</h3>
+              <p>For each node <code>n</code>: enumerate <b>k-feasible cuts</b> (k ≤ 3), compute the <b>8-bit truth
+                  table</b> over the leaves, look it up in the database, and instantiate the stored AIG if it pays off.
+              </p>
+              <div class="formula">gain = |MFFC(n)| − trial_cost</div>
+              <p><b>MFFC (maximum fanout-free cone)</b> — the nodes that exist only to feed <code>n</code>; they die if
+                <code>n</code> is replaced. <b>trial_cost</b> — freshly created gates plus images of gates about to be
+                freed.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>rewrite_zero_gain (Zero-gain rewrite)</h3>
+              <p>Also accepts <code>gain = 0</code>. Same gate count right now, but a different wiring — which may expose a
+                common subexpression for a later <code>sweep</code>.</p>
+            </div>
+            <div class="card" style="margin-top:.5rem;">
+              <h3>sweep &amp; counterexample reuse</h3>
+              <p>Structural hashing merges identical <b>shapes</b>. Sweeping merges identical <b>functions</b>.</p>
+              <p>Nodes with matching 128-bit signatures become candidates; an incremental SAT check decides
+                <code>u = r</code> or <code>u = ¬r</code>. When SAT finds a <b>counterexample</b> (an input where two gates differ), we feed it back into
+                <code>SimulationPool</code> to rule out other false matches in O(1).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5: SEARCH LAYER ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Stage 3 — Search Layer</div>
+        <h2>Finding the best pass order</h2>
+        <p class="lede">Every method gets the same evaluation budget (30 candidates), and every candidate must pass
+          <code>verify(original, work)</code> before it is even scored.</p>
+
+        <div class="split">
+          <div>
+            <div class="card">
+              <h3>State &amp; moves</h3>
+              <p>A candidate is a tuple of pass names, e.g. <code>("balance","rewrite","sweep")</code>. Neighbours are
+                generated by one of four moves:</p>
+              <ul class="clean">
+                <li><b>change</b> — swap one pass for another</li>
+                <li><b>swap</b> — exchange two positions (the core of phase ordering)</li>
+                <li><b>insert</b> — add a pass</li>
+                <li><b>delete</b> — remove a pass</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:.5rem;">
+              <h3>Cost</h3>
+              <div class="formula">C = α·(A<sub>f</sub>/A<sub>i</sub>) + β·(D<sub>f</sub>/D<sub>i</sub>) + γ·T</div>
+              <p>Normalized by the original AND count and depth, so circuits of very different sizes can be compared.
+                Defaults: α = β = 1, γ = 0.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>Verified evaluator</h3>
+              <p>For each candidate: <b>copy</b> the original circuit, apply the sequence, measure ANDs / depth /
+                runtime, count SAT calls, then run <code>verify</code>. If the CEC fails, raise <code>CecFailed</code>
+                and reject the candidate.</p>
+            </div>
+            <div class="card" style="margin-top:.5rem;">
+              <h3>Four algorithms compared</h3>
+              <ul class="clean">
+                <li><b>Fixed script</b> — repeats <code>balance→rewrite→sweep</code> (baseline)</li>
+                <li><b>Random search</b> — independent samples</li>
+                <li><b>Hill climbing</b> — strictly better neighbours, random restarts on stall</li>
+                <li><b>Simulated annealing</b> — accepts uphill with <code>e<sup>−Δ/T</sup></code>, geometric cooling
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6: BENCHMARK RESULTS & IMPACT ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Experiments — Results &amp; Impact</div>
+        <h2>Benchmark results (10 circuits — all SAT verified)</h2>
+        <p class="lede">5 training / 5 unseen circuits, 5 runs each, 30 candidate sequences tested per run. Every reduced circuit is proven equivalent by SAT.</p>
+
+        <div class="split">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Circuit</th>
+                  <th>Original (Gates / Depth)</th>
+                  <th>Fixed Order</th>
+                  <th>Best Search</th>
+                  <th>Equivalence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>ctrl</b> (Train)</td>
+                  <td>174 / 10</td>
+                  <td>133 / 9</td>
+                  <td><b>130</b> / 9</td>
+                  <td>SAT Verified</td>
+                </tr>
+                <tr>
+                  <td><b>priority</b> (Train)</td>
+                  <td>978 / 250</td>
+                  <td>841 / 247</td>
+                  <td><b>840</b> / 247</td>
+                  <td>SAT Verified</td>
+                </tr>
+                <tr>
+                  <td><b>router</b> (Train)</td>
+                  <td>257 / 54</td>
+                  <td>250 / 27</td>
+                  <td><b>249</b> / 27</td>
+                  <td>SAT Verified</td>
+                </tr>
+                <tr>
+                  <td><b>i2c</b> (Unseen)</td>
+                  <td>1342 / 20</td>
+                  <td>1263 / 16</td>
+                  <td><b>1260</b> / 16</td>
+                  <td>SAT Verified</td>
+                </tr>
+                <tr>
+                  <td><b>bar</b> (Transfer)</td>
+                  <td>3336 / 12</td>
+                  <td>3141 / 12</td>
+                  <td><b>3141</b> / 12</td>
+                  <td>SAT Verified</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="card" style="margin-top:.55rem;">
+              <h3>Key impact</h3>
+              <ul class="clean">
+                <li><b>Custom pass order:</b> beats the fixed order on 4 of 9 circuits (<b>1–3 fewer gates</b>); sequences learned on <code>router</code> also shrink unseen <code>bar</code> by <b>5.85%</b> (195 gates).</li>
+                <li><b>Zero-gain rewrites:</b> help Hill Climbing escape dead ends (<code>ctrl</code> average: <b>132.2 → 130.0 gates</b>).</li>
+                <li><b>Reusing failing test inputs:</b> cuts SAT checks by <b>150×</b> and runs <b>&gt;230× faster</b> (<code>priority</code>: <b>18,171 → 121 checks</b>, <b>8.32s → 0.036s</b>).</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <img class="plot-img" src="plots/convergence.png" alt="Convergence curves across methods" />
+            <p class="muted" style="font-size:.78rem;margin:.3rem 0 0;"><b>What it means:</b> Cost drops in the first ~10 steps and flattens — search finds good pass orders fast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7: ABLATION STUDIES ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Ablation Studies</div>
+        <h2>What each feature contributes</h2>
+        <p class="lede">Turning one feature on or off at a time to see why it helps.</p>
+
+        <div class="split">
+          <div class="grid" style="gap:.5rem;">
+            <div class="card">
+              <h3>1. Zero-gain rewrites</h3>
+              <p>Accepting same-size rewrites (<code>0</code> gates saved) does nothing alone, but reshapes the circuit so later steps in search can shrink it further.</p>
+            </div>
+            <div class="card">
+              <h3>2. Reusing counterexamples (failing test inputs)</h3>
+              <p>When SAT shows two gates differ on an input, reusing that input in fast simulation rules out false matches in O(1) — keeping the exact same gate merges (<b>4</b> on <code>ctrl</code>, <b>9</b> on <code>i2c</code>) with <b>150× fewer</b> SAT checks.</p>
+            </div>
+            <div class="card">
+              <h3>3. Pass order &amp; depth weight</h3>
+              <p>Changing pass order beats the fixed recipe on 4 circuits. Varying the depth weight from <code>0</code> to <code>2</code> still lands on the same best (gates, depth) result.</p>
+            </div>
+          </div>
+          <div>
+            <img class="plot-img" src="plots/ablation_i2_sweep.png" alt="SAT checks reduction with counterexample reuse" />
+            <p class="muted" style="font-size:.78rem;margin:.3rem 0 0;"><b>What it means:</b> Reusing failing inputs cuts SAT checks up to <b>150×</b> (<code>18,171 → 121</code>) with the exact same merges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 8: SUMMARY & TAKEAWAYS ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Summary &amp; Takeaways</div>
+        <h2>How everything fits together</h2>
+        <p class="lede">Every stage builds on the previous one to shrink circuits safely and reliably.</p>
+
+        <div class="split">
+          <div>
+            <div class="card">
+              <h3>Five connections to remember</h3>
+              <ul class="clean">
+                <li><span class="stepnum">1</span><b>AIG → SAT:</b> a uniform AND-inverter graph makes equivalence proofs simple.</li>
+                <li><span class="stepnum">2</span><b>AIG → passes:</b> optimization passes rewrite the graph directly.</li>
+                <li><span class="stepnum">3</span><b>Simulation → sweep:</b> 128-bit signatures + failing inputs propose pairs; SAT confirms.</li>
+                <li><span class="stepnum">4</span><b>Passes → search:</b> Stage 3 picks which passes run and in what order.</li>
+                <li><span class="stepnum">5</span><b>Search → SAT:</b> every candidate must pass <code>verify()</code> before it counts.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>Built-in safety guarantees</h3>
+              <ul class="clean">
+                <li><b>Exact equivalence:</b> mandatory <code>verify()</code> catches any inversion or rewrite mistake.</li>
+                <li><b>Cycle-free sweeping:</b> merging later nodes into earlier ones keeps the graph acyclic.</li>
+                <li><b>All 10 benchmarks verified:</b> every EPFL circuit is proven SAT-equivalent after optimization.</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:.5rem;">
+              <h3>One-sentence summary</h3>
+              <p>We shrink circuit size and depth using local truth-table rewrites, depth balancing, and SAT-verified node merging, guided by search over pass orders — with every result formally verified.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10: LIVE DEMO ============ -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="tag">Live Demo (Python + PySAT Backend)</div>
+        <h2>Real-time AIG optimization &amp; SAT verification</h2>
+        <p class="lede">Executes the live Python AIG engine, passes, Hill Climbing search, and PySAT
+          <code>Glucose4</code> equivalence checks via <code>demo_server.py</code>.</p>
+
+        <div class="split">
+          <div class="card">
+            <h3>1. Live 3-Gate Rewrite: (a·b) + (a·c) → a·(b+c)</h3>
+            <p>Runs <code>rewrite</code> + <code>verify()</code> (PySAT) + 8-vector simulation on <code>demo_3gate.aag</code>:</p>
+            <div style="display:flex;gap:.5rem;margin:.45rem 0;">
+              <button id="run-3gate" style="background:var(--teal);color:#fff;border:none;padding:.4rem .8rem;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;">Run Live 3-Gate (PySAT)</button>
+              <button id="reset-3gate" style="background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:.4rem .7rem;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;">Reset</button>
+            </div>
+            <pre id="out-3gate" style="min-height:150px;"><code>Ready. Click "Run Live 3-Gate (PySAT)" to execute.</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Benchmark / Custom Circuit + PySAT</h3>
+            <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.35rem 0;">
+              <label style="font-size:.8rem;font-weight:700;">Circuit:
+                <select id="demo-circuit" style="font-family:inherit;font-size:.8rem;padding:.25rem .4rem;border:1px solid var(--line);background:var(--panel2);">
+                  <option value="ctrl" selected>ctrl (174 ANDs)</option>
+                  <option value="router">router (257 ANDs)</option>
+                  <option value="int2float">int2float (260 ANDs)</option>
+                  <option value="dec">dec (304 ANDs)</option>
+                  <option value="cavlc">cavlc (693 ANDs)</option>
+                  <option value="priority">priority (978 ANDs)</option>
+                  <option value="__custom__">Custom Circuit (expr / .aag)</option>
+                </select>
+              </label>
+              <label style="font-size:.8rem;font-weight:700;">Budget:
+                <select id="demo-budget" style="font-family:inherit;font-size:.8rem;padding:.25rem .4rem;border:1px solid var(--line);background:var(--panel2);">
+                  <option value="10">10 evals</option>
+                  <option value="15" selected>15 evals</option>
+                  <option value="25">25 evals</option>
+                </select>
+              </label>
+            </div>
+            <div id="custom-wrap" style="display:none;margin:.35rem 0;">
+              <textarea id="custom-input" rows="3" style="width:100%;font-family:ui-monospace,monospace;font-size:.78rem;padding:.4rem;border:1px solid var(--line);background:var(--panel2);color:var(--ink);resize:vertical;">f = (a &amp; b) | (a &amp; c)
+y = ((a &amp; b) &amp; c) &amp; d</textarea>
+              <div style="font-size:.72rem;color:var(--muted);">Enter Boolean expressions (<code>&amp; | ^ ~</code>) or paste ASCII <code>aag ...</code></div>
+            </div>
+            <div style="display:flex;gap:.5rem;margin:.45rem 0;">
+              <button id="run-ctrl" style="background:var(--violet);color:#fff;border:none;padding:.4rem .8rem;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;">Run Live Search + PySAT</button>
+              <button id="reset-ctrl" style="background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:.4rem .7rem;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;">Reset</button>
+            </div>
+            <pre id="out-ctrl" style="min-height:135px;"><code>Ready. Select a circuit (or Custom) and click "Run Live Search + PySAT".</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <nav>
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <span id="counter">1 / 10</span>
+    <button id="next" aria-label="Next slide">›</button>
+  </nav>
+  <div class="hint">← → to navigate</div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      securityLevel: 'loose',
+      themeVariables: {
+        background: '#F7F3EB',
+        primaryColor: '#FFFBF2',
+        primaryTextColor: '#2E2E2E',
+        primaryBorderColor: '#2A8FA8',
+        lineColor: '#8A8275',
+        secondaryColor: '#F1EBE0',
+        tertiaryColor: '#F7F3EB',
+        fontSize: '13px',
+        fontFamily: 'Nunito, Segoe UI, sans-serif',
+        edgeLabelBackground: '#F7F3EB'
+      },
+      flowchart: { curve: 'basis', padding: 10, nodeSpacing: 30, rankSpacing: 40 }
+    });
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let idx = 0;
+
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+      counter.textContent = (idx + 1) + ' / ' + slides.length;
+      progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+    }
+
+    document.getElementById('next').onclick = () => show(idx + 1);
+    document.getElementById('prev').onclick = () => show(idx - 1);
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(slides.length - 1);
+    });
+
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 60) show(idx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Live Demo 1: calls Python + PySAT backend (/api/demo_3gate)
+    document.getElementById('run-3gate').onclick = async () => {
+      const box = document.getElementById('out-3gate');
+      box.innerHTML = '<code>Running Python rewrite + PySAT Glucose4...</code>';
+      try {
+        const res = await fetch('/api/demo_3gate');
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || res.statusText);
+        box.innerHTML =
+          `<code>Original : ${d.ands_before} ANDs, Depth ${d.depth_before}\n` +
+          `Rewritten: ${d.ands_after} ANDs, Depth ${d.depth_after}  (${d.runtime_ms} ms)\n` +
+          (d.expr && d.expr.length ? `Expr Form: ${d.expr.join('; ')}\n` : '') +
+          `Sim (8)  : ${d.vectors.slice(0, 4).join('  ')}\n` +
+          `           ${d.vectors.slice(4).join('  ')}\n` +
+          `PySAT CEC: ${d.cec ? 'EQUIVALENT (UNSAT) ✓' : 'MISMATCH ✗'}</code>`;
+      } catch (err) {
+        box.innerHTML = `<code>Error: ${err.message}\nStart server: .venv/bin/python demo_server.py</code>`;
+      }
+    };
+    document.getElementById('reset-3gate').onclick = () => {
+      document.getElementById('out-3gate').innerHTML = '<code>Ready. Click "Run Live 3-Gate (PySAT)" to execute.</code>';
+    };
+
+    const circuitSel = document.getElementById('demo-circuit');
+    const customWrap = document.getElementById('custom-wrap');
+    circuitSel.onchange = () => {
+      customWrap.style.display = circuitSel.value === '__custom__' ? 'block' : 'none';
+    };
+
+    // Live Demo 2: calls Python + PySAT + Hill Climbing backend (/api/run_circuit or /api/run_custom)
+    document.getElementById('run-ctrl').onclick = async () => {
+      const box = document.getElementById('out-ctrl');
+      const circuit = circuitSel.value;
+      const budget = document.getElementById('demo-budget').value;
+      const isCustom = circuit === '__custom__';
+      box.innerHTML = `<code>Running live passes + Hill Climbing (${budget} evals) + PySAT on ${isCustom ? 'custom circuit' : circuit + '.aag'}...</code>`;
+      try {
+        const res = isCustom
+          ? await fetch('/api/run_custom', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: document.getElementById('custom-input').value, budget })
+            })
+          : await fetch(`/api/run_circuit?circuit=${encodeURIComponent(circuit)}&budget=${encodeURIComponent(budget)}`);
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || res.statusText);
+        const lines = [
+          `${d.circuit} (I=${d.inputs}, O=${d.outputs}, Orig=${d.orig_ands} ANDs, D=${d.orig_depth})`
+        ];
+        for (const s of d.steps) {
+          lines.push(`  ${s.pass.padEnd(18)} | ${String(s.ands_before).padStart(4)} -> ${String(s.ands_after).padStart(4)} | D:${String(s.depth_before).padStart(3)}->${String(s.depth_after).padStart(3)} | CEC:${s.cec ? 'PASS' : 'FAIL'} (${s.runtime_s}s)`);
+        }
+        const red = (100 * (d.orig_ands - d.hc.ands) / Math.max(1, d.orig_ands)).toFixed(1);
+        lines.push(`Fixed Script       : ${d.fixed.ands} ANDs, D=${d.fixed.depth} (${d.fixed.runtime_s}s)`);
+        lines.push(`Hill Climbing (${d.hc.evals}) : ${d.hc.ands} ANDs (-${red}%), D=${d.hc.depth}, SAT=${d.hc.sat_calls}`);
+        lines.push(`Best seq: ${d.hc.sequence.join(' -> ')}`);
+        if (d.hc.expr && d.hc.expr.length) {
+          lines.push(`\nOptimized (variable form):\n  ${d.hc.expr.join('\n  ')}`);
+        }
+        if (isCustom && d.hc.aag) {
+          lines.push(`\nOptimized .aag:\n${d.hc.aag.trim()}`);
+        }
+        box.innerHTML = `<code>${lines.join('\n')}</code>`;
+      } catch (err) {
+        box.innerHTML = `<code>Error: ${err.message}\nStart server: .venv/bin/python demo_server.py</code>`;
+      }
+    };
+    document.getElementById('reset-ctrl').onclick = () => {
+      document.getElementById('out-ctrl').innerHTML = '<code>Ready. Select a circuit (or Custom) and click "Run Live Search + PySAT".</code>';
+    };
+
+    show(0);
+    window.addEventListener('load', () => {
+      mermaid.run({ querySelector: '.mermaid' }).catch(err => console.error(err));
+    });
+  </script>
+</body>
+
+</html>
